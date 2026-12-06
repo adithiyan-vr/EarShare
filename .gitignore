@@ -1,5 +1,27 @@
-\dist\EarShare.exe
-\android\app\build\outputs\apk\debug\app-debug.apk
-\android\app\build\outputs\apk\debug\output-metadata.json
-\Artifacts\
-\Designs\
+# Exported release binaries (distribute via GitHub Releases)
+dist/
+*.exe
+*.apk
+*.aab
+
+# .NET / Windows build outputs & IDE files
+windows/*/bin/
+windows/*/obj/
+windows/.vs/
+windows/*.user
+windows/*.suo
+TestResults/
+*.pdb
+*.nupkg
+
+# Android / Gradle build outputs & local config
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.idea/
