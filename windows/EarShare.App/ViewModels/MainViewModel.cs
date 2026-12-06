@@ -10,7 +10,38 @@ using EarShare.Core.Interfaces;
 using EarShare.Core.Models;
 using EarShare.Core.Session;
 
+using MediaBrush = System.Windows.Media.Brush;
+
 namespace EarShare.App.ViewModels;
+
+public sealed class ThemeOptionViewModel : ObservableObject
+{
+    private bool _isSelected;
+
+    public ThemeOptionViewModel(ThemePaletteDefinition def, bool isSelected)
+    {
+        Id = def.Id;
+        Name = def.Name;
+        ModeLabel = def.ModeLabel;
+        BgSwatch = ThemeManager.CreateFrozenBrush(def.Bg);
+        PrimarySwatch = ThemeManager.CreateFrozenBrush(def.Orb1);
+        AccentSwatch = ThemeManager.CreateFrozenBrush(def.Orb2);
+        _isSelected = isSelected;
+    }
+
+    public string Id { get; }
+    public string Name { get; }
+    public string ModeLabel { get; }
+    public MediaBrush BgSwatch { get; }
+    public MediaBrush PrimarySwatch { get; }
+    public MediaBrush AccentSwatch { get; }
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set => SetProperty(ref _isSelected, value);
+    }
+}
 
 public abstract class ObservableObject : INotifyPropertyChanged
 {
@@ -97,12 +128,16 @@ public sealed class ActiveOutputViewModel : ObservableObject
 
         ToggleMuteCommand = new RelayCommand(() => IsMuted = !IsMuted);
         OpenSyncHelperCommand = new RelayCommand(() => _openSyncHelper(this));
+        NudgeMinus10Command = new RelayCommand(() => DelayMs = AudioConfig.ClampDelayMs(DelayMs - AudioConfig.DelayStepMs));
+        NudgePlus10Command = new RelayCommand(() => DelayMs = AudioConfig.ClampDelayMs(DelayMs + AudioConfig.DelayStepMs));
     }
 
     public string DeviceId { get; }
     public string TypeBadge { get; }
     public RelayCommand ToggleMuteCommand { get; }
     public RelayCommand OpenSyncHelperCommand { get; }
+    public RelayCommand NudgeMinus10Command { get; }
+    public RelayCommand NudgePlus10Command { get; }
 
     public string Label { get => _label; private set => SetProperty(ref _label, value); }
     public string VolumeAccessibleName => $"Volume, {Label}";
@@ -186,6 +221,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private readonly IDeviceService _deviceService;
     private readonly SharingSession _session;
     private readonly IListenAlongHost _listenAlongHost;
+    private readonly IProfileStore _profileStore;
     private readonly Dispatcher _dispatcher;
     private readonly HashSet<string> _selectedIds = new(StringComparer.Ordinal);
 
@@ -197,7 +233,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _warningDismissed;
     private bool _isTestClickActive;
     private bool _hasSingleOutput;
-    private bool _isDarkTheme = true;
+    private string _currentThemeId = ThemeManager.DefaultPaletteId;
+    private string _currentThemeName = "Obsidian Indigo";
+    private MediaBrush _currentThemeSwatch = ThemeManager.CreateFrozenBrush("#6366F1");
+    private bool _isThemePickerOpen;
     private bool _isTransitioning;
     private bool _isStartupLoading = true;
     private string _loaderCaption = "Scanning audio outputs...";
@@ -215,29 +254,45 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         IDeviceService deviceService,
         SharingSession session,
         IListenAlongHost listenAlongHost,
+        IProfileStore profileStore,
         Dispatcher dispatcher)
     {
         _deviceService = deviceService;
         _session = session;
         _listenAlongHost = listenAlongHost;
+        _profileStore = profileStore;
         _dispatcher = dispatcher;
 
         StartStopCommand = new RelayCommand(ToggleSharing, CanToggleSharing);
         OpenSoundSettingsCommand = new RelayCommand(() => OpenWindowsSettings("ms-settings:sound"));
         OpenBluetoothSettingsCommand = new RelayCommand(() => OpenWindowsSettings("ms-settings:bluetooth"));
         ToggleTestClickCommand = new RelayCommand(ToggleTestClick);
-        CloseSyncHelperCommand = new RelayCommand(() => IsSyncHelperOpen = false);
+        CloseSyncHelperCommand = new RelayCommand(CloseActiveModal);
         AdjustSyncDelayCommand = new RelayCommand(AdjustSyncDelay);
         SaveSyncHelperCommand = new RelayCommand(SaveSyncHelper);
         ResetSyncHelperCommand = new RelayCommand(ResetSyncHelper);
         ToggleListenAlongPanelCommand = new RelayCommand(() => IsListenAlongOpen = !IsListenAlongOpen);
         ToggleListenAlongHostCommand = new RelayCommand(ToggleListenAlongHost);
-        ApproveListenerCommand = new RelayCommand(id => { if (id is string s) _listenAlongHost.ApproveListener(s); });
+        ApproveListenerCommand = new RelayCommand(ApproveListener);
         DenyListenerCommand = new RelayCommand(id => { if (id is string s) _listenAlongHost.DenyListener(s); });
         RemoveListenerCommand = new RelayCommand(id => { if (id is string s) _listenAlongHost.RemoveListener(s); });
         CopyJoinUrlCommand = new RelayCommand(CopyJoinUrl);
-        ToggleThemeCommand = new RelayCommand(ToggleTheme);
+        AllowFirewallCommand = new RelayCommand(AllowListenAlongFirewall);
+        OpenJoinUrlInBrowserCommand = new RelayCommand(OpenJoinUrlInBrowser);
+        ToggleThemeCommand = new RelayCommand(CycleNextTheme);
+        ToggleThemePickerCommand = new RelayCommand(() => IsThemePickerOpen = !IsThemePickerOpen);
+        SelectThemeCommand = new RelayCommand(id => { if (id is string s) ApplyThemePalette(s, persist: true); });
+        CloseThemePickerCommand = new RelayCommand(() => IsThemePickerOpen = false);
         WarningActionCommand = new RelayCommand(HandleWarningAction);
+        RefreshDevicesCommand = new RelayCommand(RefreshDevices);
+        NudgeOutputDelayCommand = new RelayCommand(NudgeOutputDelay);
+
+        foreach (ThemePaletteDefinition p in ThemeManager.Palettes)
+        {
+            AvailableThemes.Add(new ThemeOptionViewModel(p, string.Equals(p.Id, _currentThemeId, StringComparison.Ordinal)));
+        }
+        ProfilesDocument savedDoc = _profileStore.Load();
+        ApplyThemePalette(savedDoc.ThemeId ?? ThemeManager.DefaultPaletteId, persist: false);
 
         _deviceService.DevicesChanged += (_, _) => RunOnUi(RefreshDevices);
         _deviceService.DefaultDeviceChanged += (_, _) => RunOnUi(RefreshDevices);
@@ -252,7 +307,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public async void NotifyWindowLoaded()
     {
         if (!IsStartupLoading) return;
-        await Task.Delay(1400);
+        LoaderCaption = "Initializing WASAPI engine...";
+        await Task.Delay(700);
+        RunOnUi(() => LoaderCaption = "Scanning audio outputs...");
+        await Task.Delay(700);
         RunOnUi(() =>
         {
             IsStartupLoading = false;
@@ -263,6 +321,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public ObservableCollection<ActiveOutputViewModel> ActiveOutputs { get; } = [];
     public ObservableCollection<ListenerRequest> PendingListeners { get; } = [];
     public ObservableCollection<ConnectedListener> ConnectedListeners { get; } = [];
+    public ObservableCollection<ThemeOptionViewModel> AvailableThemes { get; } = [];
 
     public RelayCommand StartStopCommand { get; }
     public RelayCommand OpenSoundSettingsCommand { get; }
@@ -278,10 +337,17 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand DenyListenerCommand { get; }
     public RelayCommand RemoveListenerCommand { get; }
     public RelayCommand CopyJoinUrlCommand { get; }
+    public RelayCommand AllowFirewallCommand { get; }
+    public RelayCommand OpenJoinUrlInBrowserCommand { get; }
     public RelayCommand ToggleThemeCommand { get; }
+    public RelayCommand ToggleThemePickerCommand { get; }
+    public RelayCommand SelectThemeCommand { get; }
+    public RelayCommand CloseThemePickerCommand { get; }
     public RelayCommand WarningActionCommand { get; }
+    public RelayCommand RefreshDevicesCommand { get; }
+    public RelayCommand NudgeOutputDelayCommand { get; }
 
-    public string AppVersion => "v0.3.0";
+    public string AppVersion => "v0.7.0";
     public string WindowTitle => $"EarShare {AppVersion}";
     public string AnchorName => _anchorDevice?.FriendlyName ?? "No default output found";
     public string AnchorBadge => _anchorDevice?.TypeBadge ?? "Audio";
@@ -291,7 +357,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public string PrimaryButtonText => IsSharingOrDegraded ? "Stop sharing" : "Start sharing";
     public string TestClickButtonText => IsTestClickActive ? "Stop click" : "Test click";
     public string ListenAlongToggleText => IsListenAlongOn ? "ON" : "OFF";
-    public string ThemeButtonText => IsDarkTheme ? "Light" : "Dark";
+    public string CurrentThemeName { get => _currentThemeName; private set => SetProperty(ref _currentThemeName, value); }
+    public MediaBrush CurrentThemeSwatch { get => _currentThemeSwatch; private set => SetProperty(ref _currentThemeSwatch, value); }
+    public bool IsThemePickerOpen { get => _isThemePickerOpen; set => SetProperty(ref _isThemePickerOpen, value); }
     public string SelectedCountBadge => $"{_selectedIds.Count} of {AudioConfig.MaxExtraOutputs} selected";
 
     public bool IsStartupLoading
@@ -342,15 +410,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    public bool IsDarkTheme
-    {
-        get => _isDarkTheme;
-        private set
-        {
-            if (SetProperty(ref _isDarkTheme, value))
-                OnPropertyChanged(nameof(ThemeButtonText));
-        }
-    }
+    public bool IsDarkTheme => ThemeManager.GetPalette(_currentThemeId).IsDark;
 
     public bool IsSyncHelperOpen { get => _isSyncHelperOpen; set => SetProperty(ref _isSyncHelperOpen, value); }
     public ActiveOutputViewModel? SyncHelperTarget { get => _syncHelperTarget; private set => SetProperty(ref _syncHelperTarget, value); }
@@ -455,7 +515,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool CanToggleSharing()
     {
         if (IsSharingOrDegraded) return !_isTransitioning;
-        return !_isTransitioning && _anchorDevice is not null && AvailableTargets.Any(t => t.IsSelected);
+        return !_isTransitioning && _anchorDevice is not null && (AvailableTargets.Any(t => t.IsSelected) || IsListenAlongOn);
     }
 
     private async void ToggleSharing()
@@ -572,6 +632,14 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private void NudgeOutputDelay(object? param)
+    {
+        if (param is object[] args && args.Length == 2 && args[0] is ActiveOutputViewModel target && int.TryParse(args[1]?.ToString(), out int delta))
+        {
+            target.DelayMs = AudioConfig.ClampDelayMs(target.DelayMs + delta);
+        }
+    }
+
     private void SaveSyncHelper()
     {
         if (SyncHelperTarget is not null)
@@ -593,25 +661,96 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void ToggleListenAlongHost()
+    private async void ToggleListenAlongHost()
     {
         if (_listenAlongHost.IsRunning)
         {
-            _listenAlongHost.Stop();
+            await Task.Run(() =>
+            {
+                _listenAlongHost.Stop();
+                // If session was capturing only for Listen Along (0 local outputs), stop capture cleanly.
+                if (_session.State != SessionState.Idle && _session.GetSnapshot().Outputs.Count == 0)
+                {
+                    _session.Stop();
+                }
+            });
+            RefreshListenAlongState();
+            StartStopCommand.RaiseCanExecuteChanged();
+            return;
         }
-        else
+
+        try
         {
-            try
+            await Task.Run(() => _listenAlongHost.Start(Environment.MachineName));
+
+            // Automatically start loopback capture if idle so Listen Along works even without a second Windows earphone.
+            if (_session.State == SessionState.Idle && _anchorDevice is not null)
             {
-                _listenAlongHost.Start(Environment.MachineName);
-            }
-            catch (Exception ex)
-            {
-                WarningMessage = $"Could not start Listen Along: {ex.Message}. Check Windows Firewall or try a phone hotspot.";
-                WarningActionLabel = "Dismiss";
+                List<string> selected = AvailableTargets.Where(t => t.IsSelected).Select(t => t.Id).ToList();
+                await Task.Run(() => _session.Start(selected));
             }
         }
+        catch (Exception ex)
+        {
+            WarningMessage = $"Could not start Listen Along: {ex.Message}. Check Windows Firewall or try a phone hotspot.";
+            WarningActionLabel = "Dismiss";
+        }
+
         RefreshListenAlongState();
+        StartStopCommand.RaiseCanExecuteChanged();
+    }
+
+    private async void ApproveListener(object? param)
+    {
+        if (param is not string listenerId) return;
+        _listenAlongHost.ApproveListener(listenerId);
+
+        // Ensure loopback audio capture is running once a phone listener is approved.
+        if (_session.State == SessionState.Idle && _anchorDevice is not null)
+        {
+            List<string> selected = AvailableTargets.Where(t => t.IsSelected).Select(t => t.Id).ToList();
+            await Task.Run(() => _session.Start(selected));
+        }
+
+        RefreshListenAlongState();
+    }
+
+    private void AllowListenAlongFirewall()
+    {
+        try
+        {
+            int port = AudioConfig.ListenAlongDefaultPort;
+            if (!string.IsNullOrEmpty(JoinUrl) && Uri.TryCreate(JoinUrl, UriKind.Absolute, out Uri? uri))
+                port = uri.Port;
+
+            string args = $"advfirewall firewall delete rule name=\"EarShare Listen Along\" & " +
+                          $"netsh advfirewall firewall add rule name=\"EarShare Listen Along\" dir=in action=allow protocol=TCP localport={port} profile=any";
+
+            Process.Start(new ProcessStartInfo("cmd.exe", $"/c netsh {args}")
+            {
+                UseShellExecute = true,
+                Verb = "runas",
+                WindowStyle = ProcessWindowStyle.Hidden
+            });
+        }
+        catch
+        {
+            WarningMessage = "Firewall permission was cancelled. If your phone cannot connect, allow port 47890 in Windows Defender Firewall or use a phone hotspot.";
+            WarningActionLabel = "Dismiss";
+        }
+    }
+
+    private void OpenJoinUrlInBrowser()
+    {
+        if (string.IsNullOrEmpty(JoinUrl)) return;
+        try
+        {
+            Process.Start(new ProcessStartInfo(JoinUrl) { UseShellExecute = true });
+        }
+        catch
+        {
+            // Ignore browser launch error.
+        }
     }
 
     private void RefreshListenAlongState()
@@ -648,10 +787,53 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void ToggleTheme()
+    private void CloseActiveModal()
     {
-        IsDarkTheme = !IsDarkTheme;
-        ThemeManager.ApplyTheme(IsDarkTheme);
+        if (IsSyncHelperOpen) IsSyncHelperOpen = false;
+        if (IsThemePickerOpen) IsThemePickerOpen = false;
+    }
+
+    private void CycleNextTheme()
+    {
+        int idx = 0;
+        for (int i = 0; i < ThemeManager.Palettes.Count; i++)
+        {
+            if (string.Equals(ThemeManager.Palettes[i].Id, _currentThemeId, StringComparison.Ordinal))
+            {
+                idx = (i + 1) % ThemeManager.Palettes.Count;
+                break;
+            }
+        }
+        ApplyThemePalette(ThemeManager.Palettes[idx].Id, persist: true);
+    }
+
+    private void ApplyThemePalette(string paletteId, bool persist)
+    {
+        ThemePaletteDefinition applied = ThemeManager.ApplyTheme(paletteId);
+        _currentThemeId = applied.Id;
+        CurrentThemeName = applied.Name;
+        CurrentThemeSwatch = ThemeManager.CreateFrozenBrush(applied.Orb1);
+        OnPropertyChanged(nameof(IsDarkTheme));
+
+        foreach (ThemeOptionViewModel item in AvailableThemes)
+        {
+            item.IsSelected = string.Equals(item.Id, applied.Id, StringComparison.Ordinal);
+        }
+
+        if (persist)
+        {
+            IsThemePickerOpen = false;
+            try
+            {
+                ProfilesDocument doc = _profileStore.Load();
+                doc.ThemeId = applied.Id;
+                _profileStore.Save(doc);
+            }
+            catch
+            {
+                // Non-fatal if profile write fails.
+            }
+        }
     }
 
     private void HandleWarningAction()

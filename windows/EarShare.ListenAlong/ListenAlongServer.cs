@@ -69,23 +69,47 @@ public sealed class ListenAlongServer : IListenAlongHost
             if (_app is not null) return;
 
             _hostDisplayName = string.IsNullOrWhiteSpace(hostDisplayName) ? Environment.MachineName : hostDisplayName.Trim();
-            _port = port;
             _sessionToken = GenerateToken();
             _packetizer.Reset();
             _clients.Clear();
 
-            WebApplicationBuilder builder = WebApplication.CreateBuilder();
-            builder.Logging.ClearProviders(); // RULES.md: no tokens, audio, or personal names in logs.
-            builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Any, port));
+            WebApplication? startedApp = null;
+            int boundPort = port;
+            Exception? lastBindError = null;
 
-            WebApplication app = builder.Build();
-            app.UseWebSockets();
-            ConfigureRoutes(app);
-            app.StartAsync().GetAwaiter().GetResult();
+            for (int candidatePort = port; candidatePort < port + 10; candidatePort++)
+            {
+                try
+                {
+                    WebApplicationBuilder builder = WebApplication.CreateBuilder();
+                    builder.Logging.ClearProviders(); // RULES.md: no tokens, audio, or personal names in logs.
+                    builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Any, candidatePort));
+
+                    WebApplication candidateApp = builder.Build();
+                    candidateApp.UseWebSockets();
+                    ConfigureRoutes(candidateApp);
+                    candidateApp.StartAsync().GetAwaiter().GetResult();
+
+                    startedApp = candidateApp;
+                    boundPort = candidatePort;
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    lastBindError = ex;
+                }
+            }
+
+            if (startedApp is null)
+            {
+                _sessionToken = null;
+                throw new InvalidOperationException($"Could not bind local Listen Along port {port}: {lastBindError?.Message}", lastBindError);
+            }
 
             string ip = GetLocalLanIpv4() ?? "127.0.0.1";
-            _app = app;
-            _joinUrl = $"http://{ip}:{port}/join?t={_sessionToken}";
+            _port = boundPort;
+            _app = startedApp;
+            _joinUrl = $"http://{ip}:{boundPort}/join?t={_sessionToken}";
         }
 
         StateChanged?.Invoke(this, EventArgs.Empty);
@@ -339,12 +363,17 @@ public sealed class ListenAlongServer : IListenAlongHost
         finally
         {
             linkedCts.Cancel();
-            if (socket.State == WebSocketState.Open)
+            try { await receiveLoop; } catch { }
+            if (socket.State == WebSocketState.CloseReceived)
+            {
+                try { await socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "Closed", CancellationToken.None); }
+                catch { }
+            }
+            else if (socket.State == WebSocketState.Open)
             {
                 try { await socket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Session ended", CancellationToken.None); }
                 catch { }
             }
-            try { await receiveLoop; } catch { }
         }
     }
 
@@ -406,21 +435,52 @@ public sealed class ListenAlongServer : IListenAlongHost
     {
         try
         {
+            var candidates = new List<(int Score, string Ip)>();
+
             foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
             {
                 if (ni.OperationalStatus != OperationalStatus.Up) continue;
                 if (ni.NetworkInterfaceType is NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel) continue;
 
+                string desc = $"{ni.Name} {ni.Description}";
+                bool isVirtual =
+                    desc.Contains("Hyper-V", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("vEthernet", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("WSL", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("VirtualBox", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("VMware", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("Docker", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("ZeroTier", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("Tailscale", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("Hamachi", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("TAP-", StringComparison.OrdinalIgnoreCase) ||
+                    desc.Contains("VPN", StringComparison.OrdinalIgnoreCase);
+
                 IPInterfaceProperties props = ni.GetIPProperties();
-                if (props.GatewayAddresses.Count == 0) continue;
+                bool hasGateway = props.GatewayAddresses.Count > 0;
 
                 foreach (UnicastIPAddressInformation addr in props.UnicastAddresses)
                 {
-                    if (addr.Address.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(addr.Address))
-                    {
-                        return addr.Address.ToString();
-                    }
+                    if (addr.Address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(addr.Address))
+                        continue;
+
+                    string ip = addr.Address.ToString();
+                    if (ip.StartsWith("169.254.", StringComparison.Ordinal)) continue; // APIPA link-local
+
+                    int score = 0;
+                    if (!isVirtual) score += 100;
+                    if (hasGateway) score += 50;
+                    if (ni.NetworkInterfaceType == NetworkInterfaceType.Wireless80211) score += 25;
+                    else if (ni.NetworkInterfaceType == NetworkInterfaceType.Ethernet) score += 15;
+                    if (ip.StartsWith("192.168.", StringComparison.Ordinal) || ip.StartsWith("10.", StringComparison.Ordinal)) score += 10;
+
+                    candidates.Add((score, ip));
                 }
+            }
+
+            if (candidates.Count > 0)
+            {
+                return candidates.OrderByDescending(c => c.Score).First().Ip;
             }
         }
         catch

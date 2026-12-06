@@ -19,12 +19,70 @@
     <SolidColorBrush x:Key="WarningSoftBrush" Color="#24FFC857" />
     <SolidColorBrush x:Key="DangerBrush" Color="#FF6B7A" />
     <SolidColorBrush x:Key="DangerSoftBrush" Color="#28FF6B7A" />
+    <SolidColorBrush x:Key="GridDotColorBrush" Color="#18FFFFFF" />
+
+    <!-- Subtle Dot Matrix Grid Background Brush -->
+    <DrawingBrush x:Key="DotGridBackgroundBrush"
+                  TileMode="Tile"
+                  Viewport="0,0,26,26"
+                  ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Brush="{DynamicResource GridDotColorBrush}">
+                <GeometryDrawing.Geometry>
+                    <EllipseGeometry Center="13,13" RadiusX="1.1" RadiusY="1.1" />
+                </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <Style x:Key="WindowChromeButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
     <LinearGradientBrush x:Key="PrimaryCtaGradient" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Color="#6366F1" Offset="0" />
         <GradientStop Color="#3B82F6" Offset="0.55" />
         <GradientStop Color="#0EA5E9" Offset="1" />
     </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraOrb1Brush">
+        <GradientStop Color="#6366F1" Offset="0" />
+        <GradientStop Color="#226366F1" Offset="0.45" />
+        <GradientStop Color="#006366F1" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraOrb2Brush">
+        <GradientStop Color="#06B6D4" Offset="0" />
+        <GradientStop Color="#2206B6D4" Offset="0.45" />
+        <GradientStop Color="#0006B6D4" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraOrb3Brush">
+        <GradientStop Color="#8B5CF6" Offset="0" />
+        <GradientStop Color="#008B5CF6" Offset="1" />
+    </RadialGradientBrush>
 
     <LinearGradientBrush x:Key="StopCtaGradient" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Color="#F43F5E" Offset="0" />
@@ -57,7 +115,7 @@
     </Style>
 
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource PrimaryCtaGradient}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryCtaGradient}" />
         <Setter Property="Foreground" Value="#FFFFFF" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -176,7 +234,7 @@
                                 <RepeatButton Command="Slider.DecreaseLarge" IsTabStop="False">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="5" CornerRadius="2.5" Background="{StaticResource PrimaryCtaGradient}" />
+                                            <Border Height="5" CornerRadius="2.5" Background="{DynamicResource PrimaryCtaGradient}" />
                                         </ControlTemplate>
                                     </RepeatButton.Template>
                                 </RepeatButton>
@@ -243,7 +301,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="CheckBoxVisual" Property="Background" Value="{StaticResource PrimaryCtaGradient}" />
+                            <Setter TargetName="CheckBoxVisual" Property="Background" Value="{DynamicResource PrimaryCtaGradient}" />
                             <Setter TargetName="CheckBoxVisual" Property="BorderBrush" Value="Transparent" />
                             <Setter TargetName="CheckGlyph" Property="Visibility" Value="Visible" />
                             <Setter TargetName="RowCard" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />

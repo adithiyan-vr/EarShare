@@ -39,7 +39,7 @@ public partial class App : System.Windows.Application
             profileStore,
             listenAlong);
 
-        _viewModel = new MainViewModel(deviceService, _session, listenAlong, Dispatcher);
+        _viewModel = new MainViewModel(deviceService, _session, listenAlong, profileStore, Dispatcher);
         _mainWindow = new MainWindow { DataContext = _viewModel };
         MainWindow = _mainWindow;
 
@@ -65,7 +65,7 @@ public partial class App : System.Windows.Application
         _trayIcon = new Forms.NotifyIcon
         {
             Icon = icon,
-            Text = "EarShare v0.3.0",
+            Text = "EarShare v0.7.0",
             Visible = true,
             ContextMenuStrip = menu
         };

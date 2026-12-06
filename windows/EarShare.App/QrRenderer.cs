@@ -7,7 +7,7 @@ namespace EarShare.App;
 
 public static class QrRenderer
 {
-    public static BitmapSource RenderToBitmap(string payload, int pixelsPerModule = 6, int quietZoneModules = 2)
+    public static BitmapSource RenderToBitmap(string payload, int pixelsPerModule = 6, int quietZoneModules = 4)
     {
         QrMatrix matrix = QrCodeGenerator.Encode(payload);
         int totalModules = matrix.Size + quietZoneModules * 2;

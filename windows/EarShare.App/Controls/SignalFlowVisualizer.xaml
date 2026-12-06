@@ -1,0 +1,85 @@
+<UserControl x:Class="EarShare.App.Controls.SignalFlowVisualizer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Viewbox Stretch="Uniform" MaxHeight="74">
+        <Canvas Width="460" Height="74">
+            <Canvas.Resources>
+                <LinearGradientBrush x:Key="FlowLineGrad" StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#6366F1" Offset="0" />
+                    <GradientStop Color="#3B82F6" Offset="0.5" />
+                    <GradientStop Color="#3DD68C" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="FlowSplitGrad" StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#3B82F6" Offset="0" />
+                    <GradientStop Color="#06B6D4" Offset="1" />
+                </LinearGradientBrush>
+            </Canvas.Resources>
+
+            <!-- Base static tracks -->
+            <Path Stroke="#28FFFFFF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M 76,37 L 200,37" />
+            <Path Stroke="#28FFFFFF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M 260,37 C 296,37 306,18 356,18" />
+            <Path Stroke="#28FFFFFF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M 260,37 C 296,37 306,56 356,56" />
+
+            <!-- Animated flowing energy dashes when active -->
+            <Path x:Name="InputFlowLine"
+                  Stroke="{StaticResource FlowLineGrad}"
+                  StrokeThickness="3"
+                  StrokeDashArray="4 3"
+                  StrokeDashOffset="0"
+                  StrokeStartLineCap="Round"
+                  Opacity="0.35"
+                  Data="M 76,37 L 200,37" />
+            <Path x:Name="TopFlowLine"
+                  Stroke="{StaticResource FlowSplitGrad}"
+                  StrokeThickness="3"
+                  StrokeDashArray="4 3"
+                  StrokeDashOffset="0"
+                  StrokeStartLineCap="Round"
+                  Opacity="0.35"
+                  Data="M 260,37 C 296,37 306,18 356,18" />
+            <Path x:Name="BottomFlowLine"
+                  Stroke="{StaticResource FlowSplitGrad}"
+                  StrokeThickness="3"
+                  StrokeDashArray="4 3"
+                  StrokeDashOffset="0"
+                  StrokeStartLineCap="Round"
+                  Opacity="0.35"
+                  Data="M 260,37 C 296,37 306,56 356,56" />
+
+            <!-- Source Node: Windows Audio -->
+            <Border Canvas.Left="6" Canvas.Top="19" Width="72" Height="36" CornerRadius="10"
+                    Background="#1F2638" BorderBrush="#33FFFFFF" BorderThickness="1">
+                <TextBlock Text="SOURCE" FontSize="10" FontWeight="Bold" Foreground="#A7AEC1"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+
+            <!-- Center Node: EarShare Sync Hub -->
+            <Ellipse x:Name="HubHalo" Canvas.Left="194" Canvas.Top="1" Width="72" Height="72"
+                     Fill="#223B82F6" Opacity="0.35" RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform>
+                    <ScaleTransform x:Name="HubHaloScale" ScaleX="1" ScaleY="1" />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+            <Border Canvas.Left="200" Canvas.Top="16" Width="60" Height="42" CornerRadius="12"
+                    Background="#1B2236" BorderBrush="#6366F1" BorderThickness="1.5">
+                <TextBlock Text="SYNC" FontSize="10.5" FontWeight="Bold" Foreground="#7C98FF"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+
+            <!-- Output Nodes -->
+            <Border Canvas.Left="356" Canvas.Top="4" Width="98" Height="28" CornerRadius="8"
+                    Background="#1A2C27" BorderBrush="#3DD68C" BorderThickness="1">
+                <TextBlock Text="MAIN OUTPUT" FontSize="9.5" FontWeight="Bold" Foreground="#3DD68C"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <Border Canvas.Left="356" Canvas.Top="42" Width="98" Height="28" CornerRadius="8"
+                    Background="#182738" BorderBrush="#38BDF8" BorderThickness="1">
+                <TextBlock Text="COPIES + LAN" FontSize="9.5" FontWeight="Bold" Foreground="#38BDF8"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Canvas>
+    </Viewbox>
+</UserControl>

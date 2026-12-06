@@ -79,6 +79,7 @@ public sealed class DeviceProfile
 public sealed class ProfilesDocument
 {
     public int SchemaVersion { get; set; } = 1;
+    public string? ThemeId { get; set; }
     public Dictionary<string, DeviceProfile> Devices { get; set; } = new(StringComparer.Ordinal);
 }
 

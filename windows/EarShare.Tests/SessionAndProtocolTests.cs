@@ -1,4 +1,6 @@
 using System.Buffers.Binary;
+using System.Net.Http;
+using System.Net.WebSockets;
 using EarShare.Core;
 using EarShare.Core.Interfaces;
 using EarShare.Core.Models;
@@ -126,6 +128,59 @@ public sealed class SharingSessionTests
         OutputPipelineStatus status = session.GetSnapshot().Outputs[0];
         Assert.Equal(0.6f, status.Volume, precision: 2);
         Assert.Equal(0, status.DelayMs);
+    }
+
+    [Fact]
+    public void ProfileStore_PersistsSelectedThemeId()
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"earshare-theme-{Guid.NewGuid():N}.json");
+        var store = new ProfileStore(path);
+        var doc = store.Load();
+        doc.ThemeId = "midnight-emerald";
+        store.Save(doc);
+
+        ProfilesDocument reloaded = store.Load();
+        Assert.Equal("midnight-emerald", reloaded.ThemeId);
+    }
+
+    [Fact]
+    public void ListenAlongOnly_StartsCaptureWithZeroLocalOutputsAndForwardsSamples()
+    {
+        var devices = new FakeDeviceService(AnchorBt, [AnchorBt]);
+        var capture = new FakeCaptureService();
+        var sinkFactory = new FakeSinkFactory();
+        var click = new FakeAnchorClickPlayer();
+        var store = new ProfileStore(Path.Combine(Path.GetTempPath(), $"earshare-la-{Guid.NewGuid():N}.json"));
+        var listenAlong = new FakeListenAlongHost { IsRunning = true };
+
+        using var session = new SharingSession(devices, capture, sinkFactory, click, store, listenAlong);
+        session.Start([]);
+
+        Assert.Equal(SessionState.Sharing, session.State);
+        Assert.True(capture.IsCapturing);
+        Assert.Empty(sinkFactory.CreatedSinks);
+
+        capture.PushFake([0.25f, -0.25f, 0.5f, -0.5f], 999L);
+        Assert.Equal(4, listenAlong.SamplesReceived);
+    }
+
+    private sealed class FakeListenAlongHost : IListenAlongHost
+    {
+        public bool IsRunning { get; set; }
+        public string? JoinUrl => "http://127.0.0.1:47890/join?t=test";
+        public string? SessionToken => "test";
+        public IReadOnlyList<ListenerRequest> PendingRequests => [];
+        public IReadOnlyList<ConnectedListener> ConnectedListeners => [];
+        public int SamplesReceived { get; private set; }
+        public event EventHandler? StateChanged { add {} remove {} }
+        public void Start(string hostDisplayName, int port = AudioConfig.ListenAlongDefaultPort) => IsRunning = true;
+        public void Stop() => IsRunning = false;
+        public void ApproveListener(string listenerId) { }
+        public void DenyListener(string listenerId) { }
+        public void RemoveListener(string listenerId) { }
+        public void PushStereoFloatSamples(ReadOnlySpan<float> interleavedStereoSamples, long captureTimeUs)
+            => SamplesReceived += interleavedStereoSamples.Length;
+        public void Dispose() { }
     }
 
     [Fact]
@@ -299,5 +354,53 @@ public sealed class QrAndPacketizerTests
 
         Assert.Equal(1u, BinaryPrimitives.ReadUInt32LittleEndian(packets[1].AsSpan(0, 4)));
         Assert.Equal(1_020_000L, BinaryPrimitives.ReadInt64LittleEndian(packets[1].AsSpan(4, 8)));
+    }
+
+    [Fact]
+    public async Task ListenAlongServer_EndToEnd_ServesJoinAndStreamsBinaryAudioAfterApproval()
+    {
+        int testPort = 47950 + Random.Shared.Next(10, 40);
+        using var server = new ListenAlongServer();
+        server.Start("UnitTestPC", testPort);
+
+        Assert.True(server.IsRunning);
+        Assert.NotNull(server.JoinUrl);
+        Assert.NotNull(server.SessionToken);
+
+        using var http = new HttpClient();
+        string joinHtml = await http.GetStringAsync($"http://127.0.0.1:{testPort}/join?t={server.SessionToken}");
+        Assert.Contains("EarShare", joinHtml);
+
+        using var ws = new ClientWebSocket();
+        await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{testPort}/ws?t={server.SessionToken}&name=TestPhone"), CancellationToken.None);
+
+        // Wait for server to register pending request
+        for (int i = 0; i < 20 && server.PendingRequests.Count == 0; i++)
+            await Task.Delay(25);
+
+        Assert.Single(server.PendingRequests);
+        string listenerId = server.PendingRequests[0].ListenerId;
+
+        // Read "waiting" message
+        byte[] recvBuf = new byte[4096];
+        WebSocketReceiveResult waitingRes = await ws.ReceiveAsync(recvBuf, CancellationToken.None);
+        Assert.Equal(WebSocketMessageType.Text, waitingRes.MessageType);
+
+        // Approve listener
+        server.ApproveListener(listenerId);
+        WebSocketReceiveResult approvedRes = await ws.ReceiveAsync(recvBuf, CancellationToken.None);
+        Assert.Equal(WebSocketMessageType.Text, approvedRes.MessageType);
+
+        // Push 20 ms of stereo audio and confirm binary packet arrives
+        float[] samples = new float[AudioConfig.ListenAlongFrameSamplesPerChannel * AudioConfig.Channels];
+        Array.Fill(samples, 0.25f);
+        server.PushStereoFloatSamples(samples, 500_000L);
+
+        WebSocketReceiveResult audioRes = await ws.ReceiveAsync(recvBuf, CancellationToken.None);
+        Assert.Equal(WebSocketMessageType.Binary, audioRes.MessageType);
+        Assert.Equal(AudioConfig.ListenAlongFrameBytes, audioRes.Count);
+
+        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
+        server.Stop();
     }
 }

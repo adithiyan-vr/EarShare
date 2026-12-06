@@ -4,63 +4,54 @@
         xmlns:controls="clr-namespace:EarShare.App.Controls"
         Title="{Binding WindowTitle}"
         Icon="Assets/earshare.ico"
-        Width="590"
-        MinWidth="470"
-        Height="780"
-        MinHeight="590"
+        Width="980"
+        MinWidth="820"
+        Height="700"
+        MinHeight="600"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip"
         Background="{DynamicResource BgBrush}"
         Foreground="{DynamicResource TextBrush}"
         FontFamily="Segoe UI Variable Text, Segoe UI"
         WindowStartupLocation="CenterScreen">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="54"
+                      CornerRadius="12"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
     <Window.InputBindings>
         <KeyBinding Key="S" Modifiers="Ctrl+Shift" Command="{Binding StartStopCommand}" />
         <KeyBinding Key="Escape" Command="{Binding CloseSyncHelperCommand}" />
     </Window.InputBindings>
 
     <Window.Triggers>
-        <!-- Ambient Aurora & Shimmer Bar Animations -->
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
             <BeginStoryboard>
                 <Storyboard RepeatBehavior="Forever">
-                    <DoubleAnimation Storyboard.TargetName="OrbOneTransform"
-                                     Storyboard.TargetProperty="X"
-                                     From="-30" To="60" Duration="0:0:14"
-                                     AutoReverse="True">
-                        <DoubleAnimation.EasingFunction>
-                            <SineEase EasingMode="EaseInOut" />
-                        </DoubleAnimation.EasingFunction>
+                    <!-- Aurora Orbs Drift -->
+                    <DoubleAnimation Storyboard.TargetName="OrbOneTransform" Storyboard.TargetProperty="X"
+                                     From="-40" To="90" Duration="0:0:15" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="OrbOneTransform"
-                                     Storyboard.TargetProperty="Y"
-                                     From="-20" To="45" Duration="0:0:11"
-                                     AutoReverse="True">
-                        <DoubleAnimation.EasingFunction>
-                            <SineEase EasingMode="EaseInOut" />
-                        </DoubleAnimation.EasingFunction>
+                    <DoubleAnimation Storyboard.TargetName="OrbOneTransform" Storyboard.TargetProperty="Y"
+                                     From="-30" To="60" Duration="0:0:12" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="OrbTwoTransform"
-                                     Storyboard.TargetProperty="X"
-                                     From="30" To="-55" Duration="0:0:16"
-                                     AutoReverse="True">
-                        <DoubleAnimation.EasingFunction>
-                            <SineEase EasingMode="EaseInOut" />
-                        </DoubleAnimation.EasingFunction>
+                    <DoubleAnimation Storyboard.TargetName="OrbTwoTransform" Storyboard.TargetProperty="X"
+                                     From="40" To="-80" Duration="0:0:17" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="OrbTwoTransform"
-                                     Storyboard.TargetProperty="Y"
-                                     From="25" To="-40" Duration="0:0:13"
-                                     AutoReverse="True">
-                        <DoubleAnimation.EasingFunction>
-                            <SineEase EasingMode="EaseInOut" />
-                        </DoubleAnimation.EasingFunction>
+                    <DoubleAnimation Storyboard.TargetName="OrbTwoTransform" Storyboard.TargetProperty="Y"
+                                     From="30" To="-55" Duration="0:0:13" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="ShimmerTransform"
-                                     Storyboard.TargetProperty="X"
-                                     From="-75" To="210" Duration="0:0:1.25"
-                                     RepeatBehavior="Forever">
-                        <DoubleAnimation.EasingFunction>
-                            <CubicEase EasingMode="EaseInOut" />
-                        </DoubleAnimation.EasingFunction>
+                    <DoubleAnimation Storyboard.TargetName="OrbThreeTransform" Storyboard.TargetProperty="X"
+                                     From="-60" To="70" Duration="0:0:19" AutoReverse="True">
+                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
                 </Storyboard>
             </BeginStoryboard>
@@ -68,54 +59,31 @@
     </Window.Triggers>
 
     <Grid>
-        <!-- Animated Ambient Aurora Background -->
+        <!-- Layer 1: Geometric Dot Matrix Grid + Animated Multi-Orb Aurora -->
         <Grid IsHitTestVisible="False" ClipToBounds="True">
-            <!-- Top-left Indigo Radial Orb -->
-            <Ellipse Width="460"
-                     Height="460"
-                     HorizontalAlignment="Left"
-                     VerticalAlignment="Top"
-                     Margin="-140,-160,0,0"
-                     Opacity="0.34">
-                <Ellipse.RenderTransform>
-                    <TranslateTransform x:Name="OrbOneTransform" />
-                </Ellipse.RenderTransform>
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#6366F1" Offset="0" />
-                        <GradientStop Color="#226366F1" Offset="0.45" />
-                        <GradientStop Color="#006366F1" Offset="1" />
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
+            <Rectangle Fill="{DynamicResource DotGridBackgroundBrush}" Opacity="0.9" />
+
+            <!-- Indigo / Primary Orb (Top Left) -->
+            <Ellipse Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-170,-190,0,0" Opacity="0.36"
+                     Fill="{DynamicResource AuroraOrb1Brush}">
+                <Ellipse.RenderTransform><TranslateTransform x:Name="OrbOneTransform" /></Ellipse.RenderTransform>
             </Ellipse>
 
-            <!-- Bottom-right Cyan Radial Orb -->
-            <Ellipse Width="440"
-                     Height="440"
-                     HorizontalAlignment="Right"
-                     VerticalAlignment="Bottom"
-                     Margin="0,0,-140,-140"
-                     Opacity="0.28">
-                <Ellipse.RenderTransform>
-                    <TranslateTransform x:Name="OrbTwoTransform" />
-                </Ellipse.RenderTransform>
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#06B6D4" Offset="0" />
-                        <GradientStop Color="#2206B6D4" Offset="0.45" />
-                        <GradientStop Color="#0006B6D4" Offset="1" />
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
+            <!-- Cyan / Accent Orb (Bottom Right) -->
+            <Ellipse Width="520" Height="520" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-160,-180" Opacity="0.30"
+                     Fill="{DynamicResource AuroraOrb2Brush}">
+                <Ellipse.RenderTransform><TranslateTransform x:Name="OrbTwoTransform" /></Ellipse.RenderTransform>
             </Ellipse>
 
-            <!-- Subtle Center-Top Emerald Glow When Sharing Is Active -->
-            <Ellipse Width="520"
-                     Height="280"
-                     HorizontalAlignment="Center"
-                     VerticalAlignment="Top"
-                     Margin="0,-80,0,0"
-                     Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}"
-                     Opacity="0.18">
+            <!-- Violet / Tertiary Orb (Center Right) -->
+            <Ellipse Width="420" Height="420" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="160,-80,0,0" Opacity="0.20"
+                     Fill="{DynamicResource AuroraOrb3Brush}">
+                <Ellipse.RenderTransform><TranslateTransform x:Name="OrbThreeTransform" /></Ellipse.RenderTransform>
+            </Ellipse>
+
+            <!-- Live Sharing Emerald Aura -->
+            <Ellipse Width="620" Height="320" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-90,0,0"
+                     Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}" Opacity="0.18">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
                         <GradientStop Color="#3DD68C" Offset="0" />
@@ -125,126 +93,122 @@
             </Ellipse>
         </Grid>
 
+        <!-- Layer 2: Main Window Frame -->
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="2.5" />
+                <RowDefinition Height="54" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- Thin Signature Top Gradient Hairline -->
-            <Border Grid.Row="0" Background="{StaticResource PrimaryCtaGradient}" Opacity="0.9" />
+            <!-- Signature Top Brand Accent Hairline -->
+            <Border Grid.Row="0" Background="{DynamicResource PrimaryCtaGradient}" />
 
-            <!-- Main Scrollable Minimal Workspace -->
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,22,24,14">
-                <StackPanel MaxWidth="530">
-                    <!-- Minimal Header -->
-                    <Grid Margin="0,0,0,22">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+            <!-- Custom Glass Titlebar -->
+            <Border Grid.Row="1"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrushHairline}"
+                    BorderThickness="0,0,0,1"
+                    Padding="20,0,14,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <controls:AnimatedEarShareLogo Width="46"
-                                                           Height="46"
-                                                           Margin="0,0,14,0"
-                                                           AnimationMode="{Binding LogoAnimationMode}"
-                                                           AutomationProperties.Name="EarShare animated logo" />
-                            <StackPanel VerticalAlignment="Center">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="EarShare" FontSize="22" FontWeight="SemiBold" />
-                                    <Border Background="{DynamicResource SurfaceAltBrush}"
-                                            BorderBrush="{DynamicResource BorderBrushHairline}"
-                                            BorderThickness="1"
-                                            CornerRadius="7"
-                                            Padding="7,2"
-                                            Margin="10,2,0,0"
-                                            VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding AppVersion}"
-                                                   FontSize="10.5"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextMutedBrush}" />
-                                    </Border>
-                                    <Border Background="{DynamicResource SuccessSoftBrush}"
-                                            CornerRadius="7"
-                                            Padding="8,2"
-                                            Margin="6,2,0,0"
-                                            VerticalAlignment="Center"
-                                            Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="Live"
-                                                       FontSize="10.5"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SuccessBrush}" />
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
-                                <TextBlock Text="Synced multi-earphone audio"
-                                           FontSize="12"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
+                    <!-- Brand Identity + Animated Logo -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <controls:AnimatedEarShareLogo Width="32" Height="32" Margin="0,0,10,0"
+                                                       AnimationMode="{Binding LogoAnimationMode}"
+                                                       AutomationProperties.Name="EarShare animated logo" />
+                        <TextBlock Text="EarShare" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                BorderBrush="{DynamicResource BorderBrushHairline}"
+                                BorderThickness="1" CornerRadius="6" Padding="7,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding AppVersion}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
+                        </Border>
+                        <Border Background="{DynamicResource PrimarySoftBrush}" CornerRadius="6" Padding="8,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="Studio Ready" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" />
+                        </Border>
+                        <Border Background="{DynamicResource SuccessSoftBrush}" CornerRadius="6" Padding="8,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Live Stream" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" />
                             </StackPanel>
-                        </StackPanel>
+                        </Border>
+                    </StackPanel>
 
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="{Binding ThemeButtonText}"
-                                    Command="{Binding ToggleThemeCommand}"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,8,0"
-                                    AutomationProperties.Name="Toggle light or dark theme" />
-                            <Button Content="Sound"
-                                    Command="{Binding OpenSoundSettingsCommand}"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    AutomationProperties.Name="Open Windows Sound settings" />
-                        </StackPanel>
-                    </Grid>
+                    <!-- Quick Toolbar + Custom Window Controls -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Content="Refresh" Command="{Binding RefreshDevicesCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" Padding="10,5"
+                                ToolTip="Refresh audio devices" />
+                        <Button Command="{Binding ToggleThemePickerCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" Padding="10,5"
+                                AutomationProperties.Name="Choose color theme palette"
+                                ToolTip="Choose color palette">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="9" Height="9" Fill="{Binding CurrentThemeSwatch}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding CurrentThemeName}" VerticalAlignment="Center" />
+                                <TextBlock Text=" &#x25BE;" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Content="Sound" Command="{Binding OpenSoundSettingsCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,12,0" Padding="10,5"
+                                AutomationProperties.Name="Open Windows Sound settings" />
 
-                    <!-- Active Live Status Card with Audio Wave Visualizer -->
-                    <Border CornerRadius="16"
-                            Padding="16,14"
-                            Margin="0,0,0,16"
-                            BorderThickness="1"
-                            Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}">
-                        <Border.Style>
-                            <Style TargetType="Border">
-                                <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
-                                <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsDegraded}" Value="True">
-                                        <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
-                                        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
+                        <Button Content="&#x2014;" Click="OnMinimizeClick" Style="{StaticResource WindowChromeButtonStyle}" ToolTip="Minimize" />
+                        <Button Content="&#x25A1;" Click="OnMaximizeRestoreClick" Style="{StaticResource WindowChromeButtonStyle}" ToolTip="Maximize" />
+                        <Button Content="&#x2715;" Click="OnCloseClick" Style="{StaticResource WindowChromeButtonStyle}" ToolTip="Close" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bento Grid Scrollable Studio Workspace -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="20,18,20,12">
+                <StackPanel MaxWidth="940">
+
+                    <!-- ROW 1: Hero Signal Flow & Spectrum Visualizer Bento Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16" Padding="18,14">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <controls:AudioWaveVisualizer IsActive="{Binding IsSharingOrDegraded}"
-                                                          Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{Binding StatusText}"
-                                       FontSize="14.5"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center" />
-                            <Button Grid.Column="2"
-                                    Content="Stop"
-                                    Command="{Binding StartStopCommand}"
-                                    Style="{StaticResource SecondaryButtonStyle}" />
+
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
+                                <TextBlock Text="SIGNAL ROUTE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding StatusText}" FontSize="15.5" FontWeight="SemiBold" Margin="0,2,0,2" />
+                                <TextBlock Text="Anchor stays synced · Extra outputs delayed to match"
+                                           FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                            </StackPanel>
+
+                            <controls:SignalFlowVisualizer Grid.Column="1"
+                                                           IsActive="{Binding IsSharingOrDegraded}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                                <controls:AudioWaveVisualizer IsActive="{Binding IsSharingOrDegraded}" Margin="0,0,12,0" />
+                                <Button Content="Stop"
+                                        Command="{Binding StartStopCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
                         </Grid>
                     </Border>
 
-                    <!-- Minimal Alert / Suggestion Card -->
+                    <!-- Conditional Tip / Warning Strip -->
                     <Border Background="{DynamicResource WarningSoftBrush}"
                             BorderBrush="{DynamicResource WarningBrush}"
                             BorderThickness="1"
-                            CornerRadius="14"
-                            Padding="14,12"
+                            CornerRadius="12"
+                            Padding="14,10"
                             Margin="0,0,0,16"
                             Visibility="{Binding WarningMessage, Converter={StaticResource StringToVis}}">
                         <Grid>
@@ -252,11 +216,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding WarningMessage}"
-                                       TextWrapping="Wrap"
-                                       FontSize="12.5"
-                                       VerticalAlignment="Center"
-                                       Margin="0,0,12,0" />
+                            <TextBlock Text="{Binding WarningMessage}" TextWrapping="Wrap" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,12,0" />
                             <Button Grid.Column="1"
                                     Content="{Binding WarningActionLabel}"
                                     Command="{Binding WarningActionCommand}"
@@ -265,381 +225,327 @@
                         </Grid>
                     </Border>
 
-                    <!-- Main Output Card -->
-                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
-                        <StackPanel>
-                            <Grid Margin="0,0,0,10">
-                                <TextBlock Text="MAIN OUTPUT"
-                                           FontSize="10.5"
-                                           FontWeight="Bold"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <TextBlock Text="Slowest device works best here"
-                                           FontSize="11"
-                                           HorizontalAlignment="Right"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                            </Grid>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                    <!-- ROW 2: 2-Column Bento Grid -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.25*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="0.95*" />
+                        </Grid.ColumnDefinitions>
 
-                                <Border Style="{StaticResource PillBadgeStyle}"
-                                        Margin="0,0,12,0"
-                                        VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding AnchorBadge}"
-                                               FontSize="11.5"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource PrimaryBrush}" />
-                                </Border>
-
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding AnchorName}"
-                                               FontSize="15"
-                                               FontWeight="SemiBold"
-                                               TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="Volume controlled by Windows"
-                                               FontSize="11.5"
-                                               Foreground="{DynamicResource TextMutedBrush}" />
-                                </StackPanel>
-
-                                <Button Grid.Column="2"
-                                        Content="Change"
-                                        Command="{Binding OpenSoundSettingsCommand}"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}" />
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Idle: Share With Device Picker -->
-                    <Border Style="{StaticResource CardBorderStyle}"
-                            Margin="0,0,0,16"
-                            Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}">
-                        <StackPanel>
-                            <Grid Margin="0,0,0,10">
-                                <TextBlock Text="SHARE WITH"
-                                           FontSize="10.5"
-                                           FontWeight="Bold"
-                                           Foreground="{DynamicResource TextMutedBrush}" />
-                                <TextBlock Text="{Binding SelectedCountBadge}"
-                                           FontSize="11"
-                                           FontWeight="SemiBold"
-                                           HorizontalAlignment="Right"
-                                           Foreground="{DynamicResource PrimaryBrush}" />
-                            </Grid>
-
-                            <Border Background="{DynamicResource SurfaceAltBrush}"
-                                    BorderBrush="{DynamicResource BorderBrushHairline}"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="16"
-                                    Visibility="{Binding HasSingleOutput, Converter={StaticResource BoolToVis}}">
+                        <!-- LEFT COLUMN: Main Output + Share With / Active Outputs -->
+                        <StackPanel Grid.Column="0">
+                            <!-- Bento Card: MAIN OUTPUT (Anchor) -->
+                            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
                                 <StackPanel>
-                                    <TextBlock Text="No second audio device detected"
-                                               FontSize="14"
-                                               FontWeight="SemiBold"
-                                               Margin="0,0,0,4" />
-                                    <TextBlock Text="Connect Bluetooth earbuds, wired headphones, or a USB headset to start sharing."
-                                               FontSize="12"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextMutedBrush}"
-                                               Margin="0,0,0,12" />
-                                    <Button Content="Open Bluetooth settings"
-                                            Command="{Binding OpenBluetoothSettingsCommand}"
-                                            Style="{StaticResource SecondaryButtonStyle}"
-                                            HorizontalAlignment="Left" />
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="MAIN OUTPUT (ANCHOR)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="Slowest device works best here" FontSize="11" HorizontalAlignment="Right" Foreground="{DynamicResource TextMutedBrush}" />
+                                    </Grid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource PillBadgeStyle}" Margin="0,0,12,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding AnchorBadge}" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding AnchorName}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="Plays normally via Windows mixer" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Content="Change" Command="{Binding OpenSoundSettingsCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}" />
+                                    </Grid>
                                 </StackPanel>
                             </Border>
 
-                            <ItemsControl ItemsSource="{Binding AvailableTargets}">
+                            <!-- Bento Card: SHARE WITH (Idle 2-Column Grid) -->
+                            <Border Style="{StaticResource CardBorderStyle}"
+                                    Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,12">
+                                        <TextBlock Text="SHARE WITH (1–3 OUTPUTS)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="{Binding SelectedCountBadge}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right" Foreground="{DynamicResource PrimaryBrush}" />
+                                    </Grid>
+
+                                    <!-- Animated Empty-State Scanner when only 1 output exists -->
+                                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                                            BorderBrush="{DynamicResource BorderBrushHairline}"
+                                            BorderThickness="1"
+                                            CornerRadius="12"
+                                            Padding="18"
+                                            Visibility="{Binding HasSingleOutput, Converter={StaticResource BoolToVis}}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <controls:OrbitalSpinner Width="46" Height="46" Margin="0,0,14,0" VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="Waiting for a second pair of earphones" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                                <TextBlock Text="Plug in wired headphones, a USB headset, or pair Bluetooth earbuds." FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,10" />
+                                                <Button Content="Open Bluetooth settings" Command="{Binding OpenBluetoothSettingsCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Multi-Column Bento Device Cards -->
+                                    <ItemsControl ItemsSource="{Binding AvailableTargets}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="2" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected}"
+                                                          Style="{StaticResource DeviceCardCheckBoxStyle}"
+                                                          Margin="4"
+                                                          AutomationProperties.Name="{Binding FriendlyName}">
+                                                    <StackPanel>
+                                                        <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="5" Padding="6,2" HorizontalAlignment="Left" Margin="0,0,0,6">
+                                                            <TextBlock Text="{Binding TypeBadge}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                                                        </Border>
+                                                        <TextBlock Text="{Binding FriendlyName}" FontSize="13" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Bento Cards: ACTIVE OUTPUT MIXER & SYNC (When Sharing) -->
+                            <ItemsControl ItemsSource="{Binding ActiveOutputs}"
+                                          Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding IsSelected}"
-                                                  Style="{StaticResource DeviceCardCheckBoxStyle}"
-                                                  AutomationProperties.Name="{Binding FriendlyName}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Border Background="{DynamicResource SurfaceBrush}"
-                                                        CornerRadius="6"
-                                                        Padding="7,2"
-                                                        Margin="0,0,10,0"
-                                                        VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding TypeBadge}"
-                                                               FontSize="11"
-                                                               FontWeight="Bold"
-                                                               Foreground="{DynamicResource PrimaryBrush}" />
-                                                </Border>
-                                                <TextBlock Grid.Column="1"
-                                                           Text="{Binding FriendlyName}"
-                                                           FontSize="13.5"
-                                                           FontWeight="Medium"
-                                                           VerticalAlignment="Center"
-                                                           TextTrimming="CharacterEllipsis" />
-                                            </Grid>
-                                        </CheckBox>
+                                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <Grid Margin="0,0,0,12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Style="{StaticResource PillBadgeStyle}" Margin="0,0,12,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding TypeBadge}" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" />
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Label}" FontSize="14.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                            <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                                <Ellipse.Style>
+                                                                    <Style TargetType="Ellipse">
+                                                                        <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsConnected}" Value="False">
+                                                                                <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Ellipse.Style>
+                                                            </Ellipse>
+                                                            <TextBlock Text="{Binding StatusBadge}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="2" Content="{Binding MuteButtonText}" Command="{Binding ToggleMuteCommand}"
+                                                            Style="{StaticResource SecondaryButtonStyle}" MinWidth="66" />
+                                                </Grid>
+
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="56" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="46" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Volume" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding VolumePercent}"
+                                                            Style="{StaticResource ModernSliderStyle}" AutomationProperties.Name="{Binding VolumeAccessibleName}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding VolumePercent, StringFormat={}{0}%}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12" />
+                                                </Grid>
+
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="56" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="54" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="Sync" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <Button Grid.Column="1" Content="-10" Command="{Binding NudgeMinus10Command}"
+                                                            Style="{StaticResource SecondaryButtonStyle}" Padding="7,3" Margin="0,0,6,0" FontSize="11" />
+                                                    <Slider Grid.Column="2" Minimum="0" Maximum="500" TickFrequency="10" Value="{Binding DelayMs}"
+                                                            Style="{StaticResource ModernSliderStyle}" AutomationProperties.Name="{Binding SyncAccessibleName}" />
+                                                    <Button Grid.Column="3" Content="+10" Command="{Binding NudgePlus10Command}"
+                                                            Style="{StaticResource SecondaryButtonStyle}" Padding="7,3" Margin="6,0,6,0" FontSize="11" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding SyncDetail}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12" Margin="0,0,8,0" />
+                                                    <Button Grid.Column="5" Content="Helper" Command="{Binding OpenSyncHelperCommand}"
+                                                            Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                    </Border>
 
-                    <!-- Sharing: Active Output Cards -->
-                    <ItemsControl ItemsSource="{Binding ActiveOutputs}"
-                                  Visibility="{Binding IsSharingOrDegraded, Converter={StaticResource BoolToVis}}"
-                                  Margin="0,0,0,14">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
-                                    <StackPanel>
-                                        <Grid Margin="0,0,0,14">
+                        <!-- RIGHT COLUMN: Listen Along Studio Card + 2x2 Safety & Telemetry Bento Grid -->
+                        <StackPanel Grid.Column="2">
+                            <!-- Bento Card: LISTEN ALONG (LAN Phone Receiver) -->
+                            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="LISTEN ALONG (WI-FI)" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                            <TextBlock Text="Stream to phone browsers (max 3)" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="{Binding ListenAlongToggleText}"
+                                                Command="{Binding ToggleListenAlongHostCommand}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                MinWidth="64" VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <Border Background="{DynamicResource SurfaceAltBrush}"
+                                            CornerRadius="10" Padding="12"
+                                            Visibility="{Binding IsListenAlongOn, Converter={StaticResource InverseBoolToVis}}">
+                                        <TextBlock Text="Off by default · Local Wi-Fi only · Requires token + host approval"
+                                                   FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+                                    </Border>
+
+                                    <StackPanel Visibility="{Binding IsListenAlongOn, Converter={StaticResource BoolToVis}}">
+                                        <Grid Margin="0,4,0,12">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <Border Style="{StaticResource PillBadgeStyle}"
-                                                    Margin="0,0,12,0"
-                                                    VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding TypeBadge}"
-                                                           FontSize="11.5"
-                                                           FontWeight="Bold"
-                                                           Foreground="{DynamicResource PrimaryBrush}" />
+                                            <Border Background="#FFFFFF" CornerRadius="10" Padding="7" Margin="0,0,12,0">
+                                                <Image Source="{Binding QrImage}" Width="110" Height="110"
+                                                       RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                                       AutomationProperties.Name="Listen Along QR code" />
                                             </Border>
 
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                                    <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center">
-                                                        <Ellipse.Style>
-                                                            <Style TargetType="Ellipse">
-                                                                <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding IsConnected}" Value="False">
-                                                                        <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Ellipse.Style>
-                                                    </Ellipse>
-                                                    <TextBlock Text="{Binding StatusBadge}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
-                                                </StackPanel>
+                                                <TextBlock Text="Scan to join" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                                <TextBlock Text="{Binding JoinUrl}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8" />
+                                                <WrapPanel>
+                                                    <Button Content="Copy link" Command="{Binding CopyJoinUrlCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6" />
+                                                    <Button Content="Allow Firewall" Command="{Binding AllowFirewallCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"
+                                                            ToolTip="Allow port 47890 through Windows Firewall on Wi-Fi" />
+                                                    <Button Content="Test on PC" Command="{Binding OpenJoinUrlInBrowserCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,6"
+                                                            ToolTip="Open the Listen Along page in this laptop's browser" />
+                                                </WrapPanel>
                                             </StackPanel>
-
-                                            <Button Grid.Column="2"
-                                                    Content="{Binding MuteButtonText}"
-                                                    Command="{Binding ToggleMuteCommand}"
-                                                    Style="{StaticResource SecondaryButtonStyle}"
-                                                    MinWidth="68" />
                                         </Grid>
 
-                                        <!-- Volume row -->
-                                        <Grid Margin="0,0,0,10">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="58" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="48" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="Volume" FontSize="12.5" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
-                                            <Slider Grid.Column="1"
-                                                    Minimum="0"
-                                                    Maximum="100"
-                                                    Value="{Binding VolumePercent}"
-                                                    Style="{StaticResource ModernSliderStyle}"
-                                                    VerticalAlignment="Center"
-                                                    AutomationProperties.Name="{Binding VolumeAccessibleName}" />
-                                            <TextBlock Grid.Column="2"
-                                                       Text="{Binding VolumePercent, StringFormat={}{0}%}"
-                                                       HorizontalAlignment="Right"
-                                                       VerticalAlignment="Center"
-                                                       FontWeight="SemiBold"
-                                                       FontSize="12.5" />
-                                        </Grid>
+                                        <ItemsControl ItemsSource="{Binding PendingListeners}" Margin="0,0,0,6">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="8" Padding="8" Margin="0,0,0,6">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding DeviceName, StringFormat=Waiting: {0}}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                            <Button Grid.Column="1" Content="Allow"
+                                                                    Command="{Binding DataContext.ApproveListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                    CommandParameter="{Binding ListenerId}" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="4,0" />
+                                                            <Button Grid.Column="2" Content="Deny"
+                                                                    Command="{Binding DataContext.DenyListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                    CommandParameter="{Binding ListenerId}" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
 
-                                        <!-- Sync row -->
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="58" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="60" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="Sync" FontSize="12.5" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
-                                            <Slider Grid.Column="1"
-                                                    Minimum="0"
-                                                    Maximum="500"
-                                                    TickFrequency="10"
-                                                    Value="{Binding DelayMs}"
-                                                    Style="{StaticResource ModernSliderStyle}"
-                                                    VerticalAlignment="Center"
-                                                    AutomationProperties.Name="{Binding SyncAccessibleName}" />
-                                            <TextBlock Grid.Column="2"
-                                                       Text="{Binding SyncDetail}"
-                                                       HorizontalAlignment="Right"
-                                                       VerticalAlignment="Center"
-                                                       FontWeight="SemiBold"
-                                                       FontSize="12.5"
-                                                       Margin="0,0,10,0" />
-                                            <Button Grid.Column="3"
-                                                    Content="Sync helper"
-                                                    Command="{Binding OpenSyncHelperCommand}"
-                                                    Style="{StaticResource SecondaryButtonStyle}" />
-                                        </Grid>
+                                        <TextBlock Text="{Binding ListenAlongCountText}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,4" />
+
+                                        <ItemsControl ItemsSource="{Binding ConnectedListeners}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,3">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding DeviceName}" VerticalAlignment="Center" FontSize="12" />
+                                                        <Button Grid.Column="1" Content="Remove"
+                                                                Command="{Binding DataContext.RemoveListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding ListenerId}" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Bento 2x2 Mini-Grid: Audio Engine & Safety Specs -->
+                            <UniformGrid Columns="2" Rows="2">
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="14" Margin="0,0,6,6">
+                                    <StackPanel>
+                                        <TextBlock Text="SAFE START" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="30% Vol" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
                                 </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <!-- Minimal Listen Along Toggle Row -->
-                    <Button Command="{Binding ToggleListenAlongPanelCommand}"
-                            Style="{StaticResource SecondaryButtonStyle}"
-                            HorizontalAlignment="Stretch"
-                            Padding="14,10"
-                            Margin="0,0,0,14">
-                        <Grid Width="480">
-                            <TextBlock Text="Listen Along on a phone"
-                                       FontSize="13"
-                                       FontWeight="Medium"
-                                       HorizontalAlignment="Left"
-                                       VerticalAlignment="Center" />
-                            <TextBlock Text="QR · Local Wi-Fi  &gt;"
-                                       FontSize="11.5"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       HorizontalAlignment="Right"
-                                       VerticalAlignment="Center" />
-                        </Grid>
-                    </Button>
-
-                    <!-- Listen Along Host Card -->
-                    <Border Style="{StaticResource CardBorderStyle}"
-                            Margin="0,0,0,16"
-                            Visibility="{Binding IsListenAlongOpen, Converter={StaticResource BoolToVis}}">
-                        <StackPanel>
-                            <Grid Margin="0,0,0,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel>
-                                    <TextBlock Text="LISTEN ALONG" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,4" />
-                                    <TextBlock Text="Same Wi-Fi only · Use a network you trust · Local HTTP"
-                                               FontSize="12"
-                                               TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextMutedBrush}" />
-                                </StackPanel>
-                                <Button Grid.Column="1"
-                                        Content="{Binding ListenAlongToggleText}"
-                                        Command="{Binding ToggleListenAlongHostCommand}"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        MinWidth="68"
-                                        VerticalAlignment="Center" />
-                            </Grid>
-
-                            <StackPanel Visibility="{Binding IsListenAlongOn, Converter={StaticResource BoolToVis}}">
-                                <Grid Margin="0,0,0,12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="8" Margin="0,0,16,0">
-                                        <Image Source="{Binding QrImage}"
-                                               Width="136"
-                                               Height="136"
-                                               RenderOptions.BitmapScalingMode="NearestNeighbor"
-                                               AutomationProperties.Name="Listen Along QR code" />
-                                    </Border>
-
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="Scan with your phone camera" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6" />
-                                        <TextBlock Text="{Binding JoinUrl}"
-                                                   FontSize="12"
-                                                   TextWrapping="Wrap"
-                                                   Foreground="{DynamicResource TextMutedBrush}"
-                                                   Margin="0,0,0,10" />
-                                        <Button Content="Copy link"
-                                                Command="{Binding CopyJoinUrlCommand}"
-                                                Style="{StaticResource SecondaryButtonStyle}"
-                                                HorizontalAlignment="Left" />
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="14" Margin="6,0,0,6">
+                                    <StackPanel>
+                                        <TextBlock Text="FORMAT" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="48 kHz" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
-                                </Grid>
-
-                                <!-- Pending approvals -->
-                                <ItemsControl ItemsSource="{Binding PendingListeners}" Margin="0,0,0,8">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="10" Margin="0,0,0,6">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                        <ColumnDefinition Width="Auto" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{Binding DeviceName, StringFormat=Waiting: {0}}"
-                                                               VerticalAlignment="Center"
-                                                               FontSize="13" />
-                                                    <Button Grid.Column="1"
-                                                            Content="Allow"
-                                                            Command="{Binding DataContext.ApproveListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                            CommandParameter="{Binding ListenerId}"
-                                                            Style="{StaticResource SecondaryButtonStyle}"
-                                                            Margin="0,0,6,0" />
-                                                    <Button Grid.Column="2"
-                                                            Content="Deny"
-                                                            Command="{Binding DataContext.DenyListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                            CommandParameter="{Binding ListenerId}"
-                                                            Style="{StaticResource SecondaryButtonStyle}" />
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-
-                                <TextBlock Text="{Binding ListenAlongCountText}"
-                                           FontSize="12.5"
-                                           FontWeight="SemiBold"
-                                           Margin="0,4,0,6" />
-
-                                <ItemsControl ItemsSource="{Binding ConnectedListeners}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid Margin="0,4">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{Binding DeviceName}" VerticalAlignment="Center" FontSize="13" />
-                                                <Button Grid.Column="1"
-                                                        Content="Remove"
-                                                        Command="{Binding DataContext.RemoveListenerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                        CommandParameter="{Binding ListenerId}"
-                                                        Style="{StaticResource SecondaryButtonStyle}" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="14" Margin="0,6,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="DRIFT SYNC" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="±0.5% Auto" FontSize="16" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardBorderStyle}" Padding="14" Margin="6,6,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="SHORTCUT" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                        <TextBlock Text="Ctrl+Shift+S" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
                         </StackPanel>
-                    </Border>
+                    </Grid>
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- Frosted Floating Action Dock -->
-            <Border Grid.Row="2"
+            <!-- Frosted Floating Action Dock Footer -->
+            <Border Grid.Row="3"
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrushHairline}"
                     BorderThickness="0,1,0,0"
-                    Padding="24,14">
-                <StackPanel MaxWidth="530">
-                    <Button Content="{Binding PrimaryButtonText}"
+                    Padding="24,12">
+                <Grid MaxWidth="940">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="EarShare Studio Engine · Zero audio saved or sent to cloud"
+                                   FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="{Binding PrimaryButtonText}"
                             Command="{Binding StartStopCommand}"
-                            HorizontalAlignment="Stretch"
+                            MinWidth="240"
                             ToolTip="Shortcut: Ctrl+Shift+S">
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
@@ -651,34 +557,24 @@
                             </Style>
                         </Button.Style>
                     </Button>
-                    <TextBlock Text="Shortcut: Ctrl+Shift+S"
-                               FontSize="11"
-                               HorizontalAlignment="Center"
-                               Foreground="{DynamicResource TextMutedBrush}"
-                               Margin="0,6,0,0" />
-                </StackPanel>
+                </Grid>
             </Border>
         </Grid>
 
         <!-- Sync Helper Modal Overlay -->
-        <Grid Background="#BA090B10"
+        <Grid Background="#C4090B10"
               Visibility="{Binding IsSyncHelperOpen, Converter={StaticResource BoolToVis}}">
             <Border Style="{StaticResource ModalCardBorderStyle}"
-                    MaxWidth="440"
+                    MaxWidth="460"
                     Margin="24"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Text="Sync helper" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <TextBlock Text="Sync helper" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,6" />
                     <TextBlock Text="Both of you, listen to the click. Drag until you hear one click, not an echo."
-                               TextWrapping="Wrap"
-                               FontSize="13.5"
-                               Margin="0,0,0,6" />
+                               TextWrapping="Wrap" FontSize="13.5" Margin="0,0,0,6" />
                     <TextBlock Text="Tip: one person can briefly wear one bud from each pair — one in each ear — to compare easily."
-                               TextWrapping="Wrap"
-                               FontSize="12"
-                               Foreground="{DynamicResource TextMutedBrush}"
-                               Margin="0,0,0,18" />
+                               TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,18" />
 
                     <Grid Margin="0,0,0,18">
                         <Grid.ColumnDefinitions>
@@ -687,29 +583,14 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="64" />
                         </Grid.ColumnDefinitions>
-                        <Button Content="-10"
-                                Command="{Binding AdjustSyncDelayCommand}"
-                                CommandParameter="-10"
-                                Style="{StaticResource SecondaryButtonStyle}"
-                                Margin="0,0,8,0" />
-                        <Slider Grid.Column="1"
-                                Minimum="0"
-                                Maximum="500"
-                                TickFrequency="10"
-                                Value="{Binding SyncHelperTarget.DelayMs}"
-                                Style="{StaticResource ModernSliderStyle}"
-                                VerticalAlignment="Center" />
-                        <Button Grid.Column="2"
-                                Content="+10"
-                                Command="{Binding AdjustSyncDelayCommand}"
-                                CommandParameter="10"
-                                Style="{StaticResource SecondaryButtonStyle}"
-                                Margin="8,0,8,0" />
-                        <TextBlock Grid.Column="3"
-                                   Text="{Binding SyncHelperTarget.SyncDetail}"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   FontWeight="SemiBold" />
+                        <Button Content="-10" Command="{Binding AdjustSyncDelayCommand}" CommandParameter="-10"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                        <Slider Grid.Column="1" Minimum="0" Maximum="500" TickFrequency="10"
+                                Value="{Binding SyncHelperTarget.DelayMs}" Style="{StaticResource ModernSliderStyle}" VerticalAlignment="Center" />
+                        <Button Grid.Column="2" Content="+10" Command="{Binding AdjustSyncDelayCommand}" CommandParameter="10"
+                                Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,8,0" />
+                        <TextBlock Grid.Column="3" Text="{Binding SyncHelperTarget.SyncDetail}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="SemiBold" />
                     </Grid>
 
                     <Grid>
@@ -719,77 +600,116 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Button Content="{Binding TestClickButtonText}"
-                                Command="{Binding ToggleTestClickCommand}"
-                                Style="{StaticResource SecondaryButtonStyle}" />
-                        <Button Grid.Column="2"
-                                Content="Reset"
-                                Command="{Binding ResetSyncHelperCommand}"
-                                Style="{StaticResource SecondaryButtonStyle}"
-                                Margin="0,0,8,0" />
-                        <Button Grid.Column="3"
-                                Content="Save"
-                                Command="{Binding SaveSyncHelperCommand}"
-                                Style="{StaticResource PrimaryButtonStyle}"
-                                Padding="18,8" />
+                        <Button Content="{Binding TestClickButtonText}" Command="{Binding ToggleTestClickCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                        <Button Grid.Column="2" Content="Reset" Command="{Binding ResetSyncHelperCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                        <Button Grid.Column="3" Content="Save" Command="{Binding SaveSyncHelperCommand}" Style="{StaticResource PrimaryButtonStyle}" Padding="18,9" />
                     </Grid>
                 </StackPanel>
             </Border>
         </Grid>
 
-        <!-- Minimal Frosted Loader Overlay with Animated Logo & Shimmer Track -->
-        <Grid Background="#DE090B10"
-              Visibility="{Binding IsLoaderOverlayVisible, Converter={StaticResource BoolToVis}}">
+        <!-- Theme Palette Picker Modal Overlay -->
+        <Grid Background="#C4090B10"
+              Visibility="{Binding IsThemePickerOpen, Converter={StaticResource BoolToVis}}">
             <Border Style="{StaticResource ModalCardBorderStyle}"
-                    Width="300"
-                    Padding="28"
+                    Width="460"
+                    Margin="24"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
-                <StackPanel HorizontalAlignment="Center">
-                    <Grid Width="120" Height="120" Margin="0,0,0,12">
-                        <Ellipse Width="120" Height="120" Opacity="0.35">
-                            <Ellipse.Fill>
-                                <RadialGradientBrush>
-                                    <GradientStop Color="#3B82F6" Offset="0" />
-                                    <GradientStop Color="#003B82F6" Offset="1" />
-                                </RadialGradientBrush>
-                            </Ellipse.Fill>
-                        </Ellipse>
-                        <controls:AnimatedEarShareLogo Width="96"
-                                                       Height="96"
-                                                       AnimationMode="Loading" />
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Color Palettes" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="Pick a studio atmosphere — saved automatically"
+                                       FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                        <Button Content="&#x2715;"
+                                Command="{Binding CloseThemePickerCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Padding="8,4" />
                     </Grid>
 
-                    <TextBlock Text="{Binding WindowTitle}"
-                               FontSize="19"
-                               FontWeight="SemiBold"
-                               HorizontalAlignment="Center"
-                               Margin="0,0,0,4" />
-                    <TextBlock Text="{Binding LoaderCaption}"
-                               FontSize="12.5"
-                               Foreground="{DynamicResource TextMutedBrush}"
-                               HorizontalAlignment="Center"
-                               TextAlignment="Center"
-                               Margin="0,0,0,16" />
+                    <ItemsControl ItemsSource="{Binding AvailableThemes}" Margin="0,0,0,14">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding DataContext.SelectThemeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding Id}"
+                                        Margin="5"
+                                        Cursor="Hand"
+                                        AutomationProperties.Name="{Binding Name}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Card"
+                                                    Background="{DynamicResource SurfaceAltBrush}"
+                                                    BorderBrush="{DynamicResource BorderBrushHairline}"
+                                                    BorderThickness="1.5"
+                                                    CornerRadius="12"
+                                                    Padding="12">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
 
-                    <!-- Custom Gradient Shimmer Bar -->
-                    <Border Width="180"
-                            Height="4"
-                            CornerRadius="2"
-                            Background="{DynamicResource BorderBrushHairline}"
-                            ClipToBounds="True">
-                        <Border Width="75"
-                                Height="4"
-                                CornerRadius="2"
-                                HorizontalAlignment="Left"
-                                Background="{StaticResource PrimaryCtaGradient}">
-                            <Border.RenderTransform>
-                                <TranslateTransform x:Name="ShimmerTransform" X="-75" />
-                            </Border.RenderTransform>
-                        </Border>
-                    </Border>
+                                                    <!-- 3-Dot Swatch Preview -->
+                                                    <Border Background="{Binding BgSwatch}"
+                                                            BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="8"
+                                                            Padding="6,5"
+                                                            Margin="0,0,10,0"
+                                                            VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Ellipse Width="10" Height="10" Fill="{Binding PrimarySwatch}" Margin="0,0,3,0" />
+                                                            <Ellipse Width="10" Height="10" Fill="{Binding AccentSwatch}" />
+                                                        </StackPanel>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding ModeLabel}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                                                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource PrimarySoftBrush}" />
+                                                </DataTrigger>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Grid>
+                        <Button Content="Cycle next"
+                                Command="{Binding ToggleThemeCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Left" />
+                        <Button Content="Done"
+                                Command="{Binding CloseThemePickerCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="18,8"
+                                HorizontalAlignment="Right" />
+                    </Grid>
                 </StackPanel>
             </Border>
         </Grid>
+
+        <!-- Full-Screen Modern Animated Loader Overlay (Startup & Transitions) -->
+        <controls:FullScreenLoader IsOpen="{Binding IsLoaderOverlayVisible}" />
     </Grid>
 </Window>

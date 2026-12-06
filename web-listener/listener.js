@@ -83,6 +83,9 @@
 
   function handleBinaryFrame(arrayBuffer) {
     if (!audioCtx || !gainNode || arrayBuffer.byteLength <= 12) return;
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
 
     const view = new DataView(arrayBuffer);
     const seq = view.getUint32(0, true);
@@ -128,13 +131,21 @@
     }
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AudioCtx({ sampleRate: sampleRateHz });
+    // Use device default sample rate so iOS Safari and Android WebViews never throw NotSupportedError;
+    // AudioBuffer(2, frameCount, 48000) resamples cleanly to hardware rate.
+    audioCtx = new AudioCtx();
     gainNode = audioCtx.createGain();
     gainNode.gain.value = Number(volumeSlider.value) / 100;
     gainNode.connect(audioCtx.destination);
     if (audioCtx.state === "suspended") {
-      audioCtx.resume();
+      audioCtx.resume().catch(() => {});
     }
+    try {
+      const unlock = audioCtx.createBufferSource();
+      unlock.buffer = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+      unlock.connect(audioCtx.destination);
+      unlock.start(0);
+    } catch {}
 
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
     const name = encodeURIComponent(deviceNameInput.value.trim() || "Phone listener");

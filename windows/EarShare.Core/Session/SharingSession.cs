@@ -103,9 +103,10 @@ public sealed class SharingSession : IDisposable
                 .Cast<AudioDeviceInfo>()
                 .ToList();
 
-            if (targets.Count == 0)
+            bool listenAlongActive = _listenAlongHost is { IsRunning: true };
+            if (targets.Count == 0 && !listenAlongActive)
             {
-                _lastError = "Connect a second pair of earphones to start sharing.";
+                _lastError = "Connect a second pair of earphones (or turn on Listen Along) to start sharing.";
                 snapshot = BuildSnapshotLocked();
                 goto Emit;
             }
@@ -368,7 +369,7 @@ public sealed class SharingSession : IDisposable
                 .Cast<AudioDeviceInfo>()
                 .ToList();
 
-            if (targets.Count == 0)
+            if (targets.Count == 0 && _listenAlongHost is not { IsRunning: true })
             {
                 StopInternalLocked();
                 _state = SessionState.Idle;
@@ -606,11 +607,15 @@ public sealed class SharingSession : IDisposable
         AudioDeviceInfo? anchor = _anchorDevice ?? _deviceService.GetDefaultRenderDevice();
         var outputs = _entries.Select(e => e.Pipeline.GetStatus()).ToList();
 
+        int connectedLocalCount = outputs.Count(o => o.IsConnected);
+        int listenerCount = _listenAlongHost?.ConnectedListeners.Count ?? 0;
         string statusText = _state switch
         {
             SessionState.Idle => "Ready to share",
             SessionState.Starting => "Starting sharing...",
-            SessionState.Sharing => $"Sharing to {outputs.Count(o => o.IsConnected)} extra output{(outputs.Count(o => o.IsConnected) == 1 ? "" : "s")}",
+            SessionState.Sharing when connectedLocalCount == 0 && _listenAlongHost is { IsRunning: true }
+                => $"Listen Along active ({listenerCount} of {AudioConfig.ListenAlongMaxListeners} phone{(listenerCount == 1 ? "" : "s")})",
+            SessionState.Sharing => $"Sharing to {connectedLocalCount} extra output{(connectedLocalCount == 1 ? "" : "s")}",
             SessionState.Degraded => "One device disconnected",
             SessionState.Restarting => "Switching main output...",
             _ => "Ready"

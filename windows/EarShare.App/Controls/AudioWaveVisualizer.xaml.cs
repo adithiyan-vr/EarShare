@@ -4,7 +4,7 @@ using System.Windows.Media.Animation;
 namespace EarShare.App.Controls;
 
 /// <summary>
-/// Minimal 7-bar animated wave indicator displayed while audio sharing is active.
+/// 14-bar harmonic wave indicator active while sharing or loading.
 /// Respects OS reduced-motion preferences.
 /// </summary>
 public partial class AudioWaveVisualizer : System.Windows.Controls.UserControl
@@ -44,13 +44,20 @@ public partial class AudioWaveVisualizer : System.Windows.Controls.UserControl
             return;
 
         var sb = new Storyboard { RepeatBehavior = RepeatBehavior.Forever };
-        AddBar(sb, Bar1, 0.25, 0.85, 520, 0);
-        AddBar(sb, Bar2, 0.40, 1.00, 460, 90);
-        AddBar(sb, Bar3, 0.30, 0.90, 580, 180);
-        AddBar(sb, Bar4, 0.45, 1.00, 430, 60);
-        AddBar(sb, Bar5, 0.28, 0.88, 540, 210);
-        AddBar(sb, Bar6, 0.38, 0.96, 490, 130);
-        AddBar(sb, Bar7, 0.22, 0.80, 560, 260);
+        AddBar(sb, Bar1, 0.20, 0.65, 520, 0);
+        AddBar(sb, Bar2, 0.30, 0.85, 470, 50);
+        AddBar(sb, Bar3, 0.25, 0.72, 560, 100);
+        AddBar(sb, Bar4, 0.40, 0.95, 430, 150);
+        AddBar(sb, Bar5, 0.32, 0.88, 510, 200);
+        AddBar(sb, Bar6, 0.45, 1.00, 440, 80);
+        AddBar(sb, Bar7, 0.28, 0.92, 530, 130);
+        AddBar(sb, Bar8, 0.42, 0.98, 460, 180);
+        AddBar(sb, Bar9, 0.30, 0.82, 550, 230);
+        AddBar(sb, Bar10, 0.38, 0.94, 480, 110);
+        AddBar(sb, Bar11, 0.26, 0.78, 520, 160);
+        AddBar(sb, Bar12, 0.34, 0.90, 490, 210);
+        AddBar(sb, Bar13, 0.24, 0.70, 540, 260);
+        AddBar(sb, Bar14, 0.20, 0.60, 500, 310);
 
         _storyboard = sb;
         sb.Begin(this, isControllable: true);
