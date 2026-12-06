@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EarShare.Core\EarShare.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\web-listener\index.html" LogicalName="EarShare.ListenAlong.web.index.html" />
+    <EmbeddedResource Include="..\..\web-listener\listener.js" LogicalName="EarShare.ListenAlong.web.listener.js" />
+    <EmbeddedResource Include="..\..\web-listener\favicon.svg" LogicalName="EarShare.ListenAlong.web.favicon.svg" />
+  </ItemGroup>
+</Project>

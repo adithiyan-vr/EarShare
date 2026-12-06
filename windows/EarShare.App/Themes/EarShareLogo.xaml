@@ -1,0 +1,160 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Vector WPF icon matching Designs/earshare-logo.svg -->
+    <LinearGradientBrush x:Key="LogoBgGrad" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1E293B" Offset="0" />
+        <GradientStop Color="#0F172A" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LogoBrandGrad" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Color="#6366F1" Offset="0" />
+        <GradientStop Color="#3B82F6" Offset="0.5" />
+        <GradientStop Color="#06B6D4" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LogoAccentGrad" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#38BDF8" Offset="0" />
+        <GradientStop Color="#818CF8" Offset="1" />
+    </LinearGradientBrush>
+
+    <DrawingImage x:Key="EarShareVectorLogo">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <!-- Rounded card background -->
+                <GeometryDrawing Brush="{StaticResource LogoBgGrad}">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#334155" Thickness="4" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="24,24,464,464" RadiusX="112" RadiusY="112" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Concentric outer sound ring -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#443B82F6" Thickness="6">
+                            <Pen.DashStyle>
+                                <DashStyle Dashes="2.6 2.3" />
+                            </Pen.DashStyle>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="256,240" RadiusX="168" RadiusY="168" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Inner sync ring -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#A63B82F6" Thickness="8" StartLineCap="Round" EndLineCap="Round">
+                            <Pen.DashStyle>
+                                <DashStyle Dashes="15 5.6" />
+                            </Pen.DashStyle>
+                        </Pen>
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="256,240" RadiusX="126" RadiusY="126" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Y-splitter stem -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource LogoBrandGrad}" Thickness="18" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry>
+                            <PathFigure StartPoint="256,410">
+                                <LineSegment Point="256,320" />
+                                <BezierSegment Point1="256,285" Point2="184,285" Point3="184,245" />
+                            </PathFigure>
+                            <PathFigure StartPoint="256,320">
+                                <BezierSegment Point1="256,285" Point2="328,285" Point3="328,245" />
+                            </PathFigure>
+                        </PathGeometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Plug & junction dots -->
+                <GeometryDrawing Brush="#38BDF8">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="256,410" RadiusX="14" RadiusY="14" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#F8FAFC">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="256,320" RadiusX="10" RadiusY="10" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Left earphone -->
+                <GeometryDrawing Brush="{StaticResource LogoBrandGrad}">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="184,215" RadiusX="38" RadiusY="38" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#E0F2FE">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="150,207" RadiusX="14" RadiusY="22">
+                            <EllipseGeometry.Transform>
+                                <RotateTransform Angle="-20" CenterX="150" CenterY="207" />
+                            </EllipseGeometry.Transform>
+                        </EllipseGeometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#590F172A">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="188,217" RadiusX="14" RadiusY="14" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#F8FAFC">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="188,217" RadiusX="6" RadiusY="6" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Right earphone -->
+                <GeometryDrawing Brush="{StaticResource LogoAccentGrad}">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="328,215" RadiusX="38" RadiusY="38" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#E0F2FE">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="362,207" RadiusX="14" RadiusY="22">
+                            <EllipseGeometry.Transform>
+                                <RotateTransform Angle="20" CenterX="362" CenterY="207" />
+                            </EllipseGeometry.Transform>
+                        </EllipseGeometry>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#590F172A">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="324,217" RadiusX="14" RadiusY="14" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#F8FAFC">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="324,217" RadiusX="6" RadiusY="6" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+
+                <!-- Equalizer bars -->
+                <GeometryDrawing Brush="#B338BDF8">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="240,205,6,24" RadiusX="3" RadiusY="3" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#38BDF8">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="253,195,6,44" RadiusX="3" RadiusY="3" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#B338BDF8">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="266,205,6,24" RadiusX="3" RadiusY="3" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

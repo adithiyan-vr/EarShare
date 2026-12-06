@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EarShare — Listen Along</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #0F1117;
+      --surface: #1A1D27;
+      --text: #F2F4F8;
+      --text-muted: #A7AEC1;
+      --primary: #7C98FF;
+      --on-primary: #0F1117;
+      --success: #3DD68C;
+      --warning: #FFC857;
+      --danger: #FF7A7A;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(167, 174, 193, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 0 0 20px 0;
+    }
+
+    .name-row {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(167, 174, 193, 0.25);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .listen-btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .listen-btn:active { transform: scale(0.98); }
+    .listen-btn.stop { background: var(--danger); color: #0F1117; }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .volume-row span {
+      font-size: 14px;
+      min-width: 58px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 28px;
+    }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 17, 23, 0.65);
+      border: 1px solid rgba(167, 174, 193, 0.14);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: var(--text-muted);
+    }
+
+    .dot.good { background: var(--success); }
+    .dot.warn { background: var(--warning); }
+    .dot.err { background: var(--danger); }
+
+    .tip {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <img src="/favicon.svg" alt="EarShare logo" />
+      <h1>EarShare</h1>
+    </div>
+    <p class="subtitle" id="hostLabel">Ready to connect on local Wi-Fi</p>
+
+    <div class="name-row">
+      <label for="deviceName">Your name (shown to host for approval)</label>
+      <input id="deviceName" type="text" maxlength="32" value="Phone listener" />
+    </div>
+
+    <button id="listenBtn" class="listen-btn" type="button">&#9654; Listen</button>
+
+    <div class="volume-row">
+      <span>Volume</span>
+      <input id="volumeSlider" type="range" min="0" max="100" value="30" aria-label="Volume" />
+      <span id="volumePct" style="min-width:38px;text-align:right">30%</span>
+    </div>
+
+    <div class="status-box" role="status" aria-live="polite">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Connection: Tap Listen to join</span>
+    </div>
+
+    <p class="tip">
+      Tip: wired earphones on this phone give the least delay.<br />
+      Unencrypted local Wi-Fi stream &mdash; use a network you trust. If Wi-Fi blocks devices, try a phone hotspot.
+    </p>
+  </main>
+
+  <script src="/listener.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Rounded card matching Designs/earshare-logo.svg -->
+    <path
+        android:pathData="M136,24 L376,24 A112,112 0 0,1 488,136 L488,376 A112,112 0 0,1 376,488 L136,488 A112,112 0 0,1 24,376 L24,136 A112,112 0 0,1 136,24 Z"
+        android:strokeWidth="4"
+        android:strokeColor="#334155">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="512"
+                android:endY="512"
+                android:type="linear">
+                <item android:color="#1E293B" android:offset="0.0" />
+                <item android:color="#0F172A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Rings -->
+    <path
+        android:pathData="M256,72 A168,168 0 1,1 255.9,72 Z"
+        android:strokeWidth="6"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#3B82F6" />
+    <path
+        android:pathData="M256,114 A126,126 0 1,1 255.9,114 Z"
+        android:strokeWidth="8"
+        android:strokeAlpha="0.65"
+        android:strokeColor="#38BDF8" />
+
+    <!-- Y-splitter stem -->
+    <path
+        android:pathData="M256,410 L256,320 C256,285 184,285 184,245 M256,320 C256,285 328,285 328,245"
+        android:strokeWidth="18"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="184"
+                android:startY="410"
+                android:endX="328"
+                android:endY="245"
+                android:type="linear">
+                <item android:color="#6366F1" android:offset="0.0" />
+                <item android:color="#3B82F6" android:offset="0.5" />
+                <item android:color="#06B6D4" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path android:fillColor="#38BDF8" android:pathData="M256,396 A14,14 0 1,1 255.9,396 Z" />
+    <path android:fillColor="#F8FAFC" android:pathData="M256,310 A10,10 0 1,1 255.9,310 Z" />
+
+    <!-- Left earphone -->
+    <path android:pathData="M184,177 A38,38 0 1,1 183.9,177 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="146"
+                android:startY="253"
+                android:endX="222"
+                android:endY="177"
+                android:type="linear">
+                <item android:color="#6366F1" android:offset="0.0" />
+                <item android:color="#3B82F6" android:offset="0.5" />
+                <item android:color="#06B6D4" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#E0F2FE" android:pathData="M143,186 A14,22 -20 1,1 142.9,186 Z" />
+    <path android:fillColor="#0F172A" android:fillAlpha="0.35" android:pathData="M188,203 A14,14 0 1,1 187.9,203 Z" />
+    <path android:fillColor="#F8FAFC" android:pathData="M188,211 A6,6 0 1,1 187.9,211 Z" />
+
+    <!-- Right earphone -->
+    <path android:pathData="M328,177 A38,38 0 1,1 327.9,177 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="290"
+                android:startY="177"
+                android:endX="366"
+                android:endY="253"
+                android:type="linear">
+                <item android:color="#38BDF8" android:offset="0.0" />
+                <item android:color="#818CF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#E0F2FE" android:pathData="M369,186 A14,22 20 1,1 368.9,186 Z" />
+    <path android:fillColor="#0F172A" android:fillAlpha="0.35" android:pathData="M324,203 A14,14 0 1,1 323.9,203 Z" />
+    <path android:fillColor="#F8FAFC" android:pathData="M324,211 A6,6 0 1,1 323.9,211 Z" />
+
+    <!-- EQ bars -->
+    <path android:fillColor="#38BDF8" android:fillAlpha="0.7" android:pathData="M240,205 h6 v24 h-6 z" />
+    <path android:fillColor="#38BDF8" android:pathData="M253,195 h6 v44 h-6 z" />
+    <path android:fillColor="#38BDF8" android:fillAlpha="0.7" android:pathData="M266,205 h6 v24 h-6 z" />
+</vector>

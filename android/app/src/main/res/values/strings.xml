@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">EarShare</string>
+    <string name="tab_check">Check</string>
+    <string name="tab_share">Share</string>
+    <string name="tab_join">Join</string>
+</resources>
