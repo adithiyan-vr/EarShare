@@ -65,7 +65,7 @@ public partial class App : System.Windows.Application
         _trayIcon = new Forms.NotifyIcon
         {
             Icon = icon,
-            Text = "EarShare",
+            Text = "EarShare v0.3.0",
             Visible = true,
             ContextMenuStrip = menu
         };

@@ -1,0 +1,159 @@
+<UserControl x:Class="EarShare.App.Controls.AnimatedEarShareLogo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="512" Height="512">
+            <Canvas.Resources>
+                <LinearGradientBrush x:Key="CtrlBgGrad" StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1E293B" Offset="0" />
+                    <GradientStop Color="#0F172A" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="CtrlBrandGrad" StartPoint="0,1" EndPoint="1,0">
+                    <GradientStop Color="#6366F1" Offset="0" />
+                    <GradientStop Color="#3B82F6" Offset="0.5" />
+                    <GradientStop Color="#06B6D4" Offset="1" />
+                </LinearGradientBrush>
+                <LinearGradientBrush x:Key="CtrlAccentGrad" StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#38BDF8" Offset="0" />
+                    <GradientStop Color="#818CF8" Offset="1" />
+                </LinearGradientBrush>
+            </Canvas.Resources>
+
+            <!-- Rounded background card -->
+            <Rectangle Canvas.Left="24"
+                       Canvas.Top="24"
+                       Width="464"
+                       Height="464"
+                       RadiusX="112"
+                       RadiusY="112"
+                       Fill="{StaticResource CtrlBgGrad}"
+                       Stroke="#334155"
+                       StrokeThickness="4" />
+
+            <!-- Ambient glow ring -->
+            <Ellipse x:Name="GlowRing"
+                     Canvas.Left="88"
+                     Canvas.Top="72"
+                     Width="336"
+                     Height="336"
+                     Stroke="{StaticResource CtrlBrandGrad}"
+                     StrokeThickness="10"
+                     Opacity="0.18" />
+
+            <!-- Outer dashed ring -->
+            <Ellipse x:Name="OuterRing"
+                     Canvas.Left="88"
+                     Canvas.Top="72"
+                     Width="336"
+                     Height="336"
+                     Stroke="{StaticResource CtrlBrandGrad}"
+                     StrokeThickness="6"
+                     StrokeDashArray="2.6 2.3"
+                     Opacity="0.45"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform>
+                    <RotateTransform x:Name="OuterRingRotate" Angle="0" />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+
+            <!-- Inner segmented ring -->
+            <Ellipse x:Name="InnerRing"
+                     Canvas.Left="130"
+                     Canvas.Top="114"
+                     Width="252"
+                     Height="252"
+                     Stroke="{StaticResource CtrlBrandGrad}"
+                     StrokeThickness="8"
+                     StrokeStartLineCap="Round"
+                     StrokeEndLineCap="Round"
+                     StrokeDashArray="15 5.6"
+                     Opacity="0.72"
+                     RenderTransformOrigin="0.5,0.5">
+                <Ellipse.RenderTransform>
+                    <RotateTransform x:Name="InnerRingRotate" Angle="0" />
+                </Ellipse.RenderTransform>
+            </Ellipse>
+
+            <!-- Y-splitter audio stem -->
+            <Path Stroke="{StaticResource CtrlBrandGrad}"
+                  StrokeThickness="18"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round"
+                  Data="M 256,410 L 256,320 C 256,285 184,285 184,245 M 256,320 C 256,285 328,285 328,245" />
+
+            <!-- Plug & splitter nodes -->
+            <Ellipse Canvas.Left="242" Canvas.Top="396" Width="28" Height="28" Fill="#38BDF8" />
+            <Ellipse Canvas.Left="246" Canvas.Top="310" Width="20" Height="20" Fill="#F8FAFC" />
+
+            <!-- Left earphone -->
+            <Canvas>
+                <Ellipse Canvas.Left="146" Canvas.Top="177" Width="76" Height="76" Fill="{StaticResource CtrlBrandGrad}" />
+                <Ellipse Canvas.Left="136" Canvas.Top="185" Width="28" Height="44" Fill="#E0F2FE" RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <RotateTransform Angle="-20" />
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+                <Ellipse Canvas.Left="174" Canvas.Top="203" Width="28" Height="28" Fill="#590F172A" />
+                <Ellipse Canvas.Left="182" Canvas.Top="211" Width="12" Height="12" Fill="#F8FAFC" />
+            </Canvas>
+
+            <!-- Right earphone -->
+            <Canvas>
+                <Ellipse Canvas.Left="290" Canvas.Top="177" Width="76" Height="76" Fill="{StaticResource CtrlAccentGrad}" />
+                <Ellipse Canvas.Left="348" Canvas.Top="185" Width="28" Height="44" Fill="#E0F2FE" RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <RotateTransform Angle="20" />
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+                <Ellipse Canvas.Left="310" Canvas.Top="203" Width="28" Height="28" Fill="#590F172A" />
+                <Ellipse Canvas.Left="318" Canvas.Top="211" Width="12" Height="12" Fill="#F8FAFC" />
+            </Canvas>
+
+            <!-- Center animated equalizer bars -->
+            <Rectangle x:Name="EqLeft"
+                       Canvas.Left="240"
+                       Canvas.Top="205"
+                       Width="6"
+                       Height="24"
+                       RadiusX="3"
+                       RadiusY="3"
+                       Fill="#38BDF8"
+                       Opacity="0.78"
+                       RenderTransformOrigin="0.5,0.5">
+                <Rectangle.RenderTransform>
+                    <ScaleTransform x:Name="EqLeftScale" ScaleY="1" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+
+            <Rectangle x:Name="EqCenter"
+                       Canvas.Left="253"
+                       Canvas.Top="195"
+                       Width="6"
+                       Height="44"
+                       RadiusX="3"
+                       RadiusY="3"
+                       Fill="#38BDF8"
+                       RenderTransformOrigin="0.5,0.5">
+                <Rectangle.RenderTransform>
+                    <ScaleTransform x:Name="EqCenterScale" ScaleY="1" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+
+            <Rectangle x:Name="EqRight"
+                       Canvas.Left="266"
+                       Canvas.Top="205"
+                       Width="6"
+                       Height="24"
+                       RadiusX="3"
+                       RadiusY="3"
+                       Fill="#38BDF8"
+                       Opacity="0.78"
+                       RenderTransformOrigin="0.5,0.5">
+                <Rectangle.RenderTransform>
+                    <ScaleTransform x:Name="EqRightScale" ScaleY="1" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Canvas>
+    </Viewbox>
+</UserControl>

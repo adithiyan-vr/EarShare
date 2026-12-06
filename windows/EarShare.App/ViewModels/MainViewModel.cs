@@ -199,6 +199,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _hasSingleOutput;
     private bool _isDarkTheme = true;
     private bool _isTransitioning;
+    private bool _isStartupLoading = true;
+    private string _loaderCaption = "Scanning audio outputs...";
 
     private bool _isSyncHelperOpen;
     private ActiveOutputViewModel? _syncHelperTarget;
@@ -247,6 +249,16 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         RefreshListenAlongState();
     }
 
+    public async void NotifyWindowLoaded()
+    {
+        if (!IsStartupLoading) return;
+        await Task.Delay(1400);
+        RunOnUi(() =>
+        {
+            IsStartupLoading = false;
+        });
+    }
+
     public ObservableCollection<SelectableDeviceViewModel> AvailableTargets { get; } = [];
     public ObservableCollection<ActiveOutputViewModel> ActiveOutputs { get; } = [];
     public ObservableCollection<ListenerRequest> PendingListeners { get; } = [];
@@ -269,6 +281,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand ToggleThemeCommand { get; }
     public RelayCommand WarningActionCommand { get; }
 
+    public string AppVersion => "v0.3.0";
+    public string WindowTitle => $"EarShare {AppVersion}";
     public string AnchorName => _anchorDevice?.FriendlyName ?? "No default output found";
     public string AnchorBadge => _anchorDevice?.TypeBadge ?? "Audio";
     public bool IsIdle => _sessionState == SessionState.Idle;
@@ -278,6 +292,41 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public string TestClickButtonText => IsTestClickActive ? "Stop click" : "Test click";
     public string ListenAlongToggleText => IsListenAlongOn ? "ON" : "OFF";
     public string ThemeButtonText => IsDarkTheme ? "Light" : "Dark";
+    public string SelectedCountBadge => $"{_selectedIds.Count} of {AudioConfig.MaxExtraOutputs} selected";
+
+    public bool IsStartupLoading
+    {
+        get => _isStartupLoading;
+        private set
+        {
+            if (SetProperty(ref _isStartupLoading, value))
+            {
+                OnPropertyChanged(nameof(IsLoaderOverlayVisible));
+                OnPropertyChanged(nameof(LogoAnimationMode));
+            }
+        }
+    }
+
+    public bool IsTransitioning
+    {
+        get => _isTransitioning;
+        private set
+        {
+            if (SetProperty(ref _isTransitioning, value))
+            {
+                OnPropertyChanged(nameof(IsLoaderOverlayVisible));
+                OnPropertyChanged(nameof(LogoAnimationMode));
+            }
+        }
+    }
+
+    public bool IsLoaderOverlayVisible => _isStartupLoading || _isTransitioning;
+    public string LoaderCaption { get => _loaderCaption; private set => SetProperty(ref _loaderCaption, value); }
+
+    public string LogoAnimationMode =>
+        IsLoaderOverlayVisible ? "Loading" :
+        IsSharingOrDegraded ? "Sharing" :
+        "Idle";
 
     public string StatusText { get => _statusText; private set => SetProperty(ref _statusText, value); }
     public string? WarningMessage { get => _warningMessage; private set => SetProperty(ref _warningMessage, value); }
@@ -349,6 +398,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         }
 
         UpdateIdleAdvice();
+        OnPropertyChanged(nameof(SelectedCountBadge));
         StartStopCommand.RaiseCanExecuteChanged();
     }
 
@@ -375,6 +425,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
         _warningDismissed = false;
         UpdateIdleAdvice();
+        OnPropertyChanged(nameof(SelectedCountBadge));
         StartStopCommand.RaiseCanExecuteChanged();
     }
 
@@ -409,14 +460,15 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     private async void ToggleSharing()
     {
-        if (_isTransitioning) return;
-        _isTransitioning = true;
+        if (IsTransitioning) return;
+        IsTransitioning = true;
         StartStopCommand.RaiseCanExecuteChanged();
 
         try
         {
             if (IsSharingOrDegraded || _session.State != SessionState.Idle)
             {
+                LoaderCaption = "Stopping audio streams cleanly...";
                 StatusText = "Stopping sharing...";
                 await Task.Run(() => _session.Stop());
                 return;
@@ -424,12 +476,13 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
             _warningDismissed = false;
             List<string> selected = AvailableTargets.Where(t => t.IsSelected).Select(t => t.Id).ToList();
+            LoaderCaption = "Starting audio pipelines...";
             StatusText = "Starting sharing...";
             await Task.Run(() => _session.Start(selected));
         }
         finally
         {
-            _isTransitioning = false;
+            IsTransitioning = false;
             ApplySnapshot(_session.GetSnapshot());
             StartStopCommand.RaiseCanExecuteChanged();
         }
@@ -448,6 +501,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsSharingOrDegraded));
         OnPropertyChanged(nameof(IsDegraded));
         OnPropertyChanged(nameof(PrimaryButtonText));
+        OnPropertyChanged(nameof(LogoAnimationMode));
 
         if (snapshot.State == SessionState.Idle)
         {
