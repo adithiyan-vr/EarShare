@@ -66,7 +66,7 @@ EarShare provides a simple, free multi-earphone experience across three surfaces
 
 ## Platform Compatibility
 
-> Real-hardware matrix measurements on reference devices are tracked in [TODO.md](Artifacts/TODO.md) (`Phase 0–5`). Untested combinations are never marked as verified.
+> Real-hardware matrix measurements on reference devices are pending manual verification. Untested combinations are never marked as verified.
 
 | Combination | Windows Laptop | Android Phone | iPhone / iPad |
 |---|---|---|---|
@@ -114,9 +114,7 @@ Output APK: `android\app\build\outputs\apk\debug\app-debug.apk`.
 ```text
 EarShare/
 ├── .github/workflows/     CI build & GitHub Release automation
-├── Artifacts/             Product & engineering specs (PRD, ARCHITECTURE, DESIGN, RULES, TODO, AGENTS)
-├── Designs/               Vector logo (earshare-logo.svg) & README visual diagrams
-├── docs/adr/              Architecture Decision Records (e.g., ADR-006 NAudio 2.2.1)
+├── Designs/               Vector logo (earshare-logo.svg) & visual diagrams
 ├── web-listener/          Offline HTML/JS phone listener served by ListenAlongServer
 ├── windows/
 │   ├── EarShare.Core/         Platform-independent DSP, ring buffers, sync, profiles, QR generator
@@ -139,7 +137,6 @@ EarShare/
 
 ---
 
-## Documentation & Licensing
+## Third-Party Licenses
 
-- Specifications: [`Artifacts/PRD.md`](Artifacts/PRD.md) · [`Artifacts/ARCHITECTURE.md`](Artifacts/ARCHITECTURE.md) · [`Artifacts/DESIGN.md`](Artifacts/DESIGN.md) · [`Artifacts/RULES.md`](Artifacts/RULES.md) · [`Artifacts/TODO.md`](Artifacts/TODO.md)
-- Decisions & Dependencies: [`docs/adr/ADR-006-naudio-version.md`](docs/adr/ADR-006-naudio-version.md) · [`THIRD_PARTY.md`](THIRD_PARTY.md)
+See [`THIRD_PARTY.md`](THIRD_PARTY.md) for pinned third-party libraries and licenses used across Windows and Android.
