@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">EarShare Anchor and Copy Audio Architecture</title>
+  <desc id="archDesc">Diagram showing system audio playing to the main anchor device while WASAPI loopback copies and delays audio to extra outputs and Listen Along phone clients.</desc>
+
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1117" />
+      <stop offset="100%" stop-color="#141824" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C98FF" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3DD68C" />
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="390" rx="16" fill="url(#canvasBg)" stroke="#2B3142" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">How EarShare Syncs Outputs (Anchor &amp; Copy)</text>
+  <text x="28" y="54" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Set the slowest device (usually Bluetooth) as Main Output so faster copies can be delayed to match it.</text>
+
+  <!-- Node 1: App -->
+  <rect x="28" y="138" width="142" height="72" rx="10" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="99" y="168" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Media Player</text>
+  <text x="99" y="188" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Browser / VLC / Film</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="170" y1="174" x2="210" y2="174" stroke="#7C98FF" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+  <!-- Node 2: Windows Audio Engine -->
+  <rect x="214" y="138" width="150" height="72" rx="10" fill="#1A1D27" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="289" y="168" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Windows Audio</text>
+  <text x="289" y="188" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Shared-mode Mixer</text>
+
+  <!-- Top Path: Anchor Output -->
+  <path d="M 364 156 C 405 156, 405 106, 456 106" fill="none" stroke="#3DD68C" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+  <rect x="460" y="74" width="432" height="64" rx="10" fill="#1A1D27" stroke="#3DD68C" stroke-width="1.5" />
+  <rect x="476" y="92" width="42" height="24" rx="6" fill="#143326" />
+  <text x="497" y="108" text-anchor="middle" fill="#3DD68C" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700">MAIN</text>
+  <text x="530" y="102" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Anchor Output (e.g. Bluetooth Earbuds)</text>
+  <text x="530" y="121" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Plays normally · Never receives loopback copy (no feedback loop)</text>
+
+  <!-- Loopback Path -->
+  <path d="M 364 192 C 392 192, 392 260, 422 260" fill="none" stroke="#7C98FF" stroke-width="2.2" marker-end="url(#arrowBlue)" />
+  <text x="372" y="248" fill="#7C98FF" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600">WASAPI Loopback</text>
+
+  <!-- Node 3: Capture + FanOutBus -->
+  <rect x="426" y="218" width="150" height="84" rx="10" fill="#1A1D27" stroke="url(#accentGrad)" stroke-width="1.8" />
+  <text x="501" y="246" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">FanOutBus</text>
+  <text x="501" y="265" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">48 kHz Stereo Float</text>
+  <text x="501" y="282" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Lock-free Ring Buffers</text>
+
+  <!-- FanOut Branch 1: Wired/USB -->
+  <path d="M 576 238 C 606 238, 606 184, 634 184" fill="none" stroke="#7C98FF" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <rect x="638" y="154" width="254" height="58" rx="10" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="654" y="178" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Extra Output 1 (Wired / USB)</text>
+  <text x="654" y="197" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Delay 0–500 ms · Drift ±0.5% · Start 30%</text>
+
+  <!-- FanOut Branch 2: Second BT -->
+  <line x1="576" y1="260" x2="634" y2="260" stroke="#7C98FF" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <rect x="638" y="228" width="254" height="58" rx="10" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="654" y="252" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Extra Output 2–3 (BT / USB)</text>
+  <text x="654" y="271" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Per-device Mute, Volume &amp; Sync</text>
+
+  <!-- FanOut Branch 3: Listen Along -->
+  <path d="M 576 284 C 606 284, 606 334, 634 334" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowCyan)" />
+  <rect x="638" y="302" width="254" height="62" rx="10" fill="#1A1D27" stroke="#06B6D4" stroke-width="1.5" />
+  <text x="654" y="326" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Listen Along (Local Wi-Fi · Max 3)</text>
+  <text x="654" y="345" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">QR Token + Host Approval → Phone / Android</text>
+</svg>

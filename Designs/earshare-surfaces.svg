@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-labelledby="uiTitle uiDesc">
+  <title id="uiTitle">EarShare Applications Overview</title>
+  <desc id="uiDesc">Side-by-side preview of the Windows desktop host app, the phone web listener, and the Android companion app.</desc>
+
+  <defs>
+    <linearGradient id="bgSurf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1117" />
+      <stop offset="100%" stop-color="#141824" />
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="400" rx="16" fill="url(#bgSurf)" stroke="#2B3142" stroke-width="1.5" />
+
+  <!-- Card 1: Windows App -->
+  <rect x="24" y="24" width="376" height="352" rx="14" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="44" y="54" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Windows Desktop Host (WPF)</text>
+  <rect x="336" y="36" width="44" height="22" rx="6" fill="#232838" />
+  <text x="358" y="51" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Dark</text>
+
+  <!-- Sharing banner -->
+  <rect x="44" y="72" width="336" height="38" rx="8" fill="#232838" stroke="#3DD68C" stroke-width="1" />
+  <circle cx="62" cy="91" r="5" fill="#3DD68C" />
+  <text x="76" y="95" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Sharing to 1 extra output</text>
+  <rect x="304" y="79" width="66" height="24" rx="6" fill="#1A1D27" stroke="#334155" stroke-width="1" />
+  <text x="337" y="95" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Stop sharing</text>
+
+  <!-- Main output -->
+  <rect x="44" y="122" width="336" height="58" rx="10" fill="#12151E" stroke="#2B3142" stroke-width="1" />
+  <text x="58" y="140" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700">MAIN OUTPUT</text>
+  <rect x="58" y="148" width="28" height="18" rx="4" fill="#232838" />
+  <text x="72" y="161" text-anchor="middle" fill="#7C98FF" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700">BT</text>
+  <text x="94" y="161" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">My Earbuds (Windows default)</text>
+
+  <!-- Extra output -->
+  <rect x="44" y="192" width="336" height="114" rx="10" fill="#12151E" stroke="#2B3142" stroke-width="1" />
+  <rect x="58" y="206" width="42" height="18" rx="4" fill="#232838" />
+  <text x="79" y="219" text-anchor="middle" fill="#7C98FF" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="700">Wired</text>
+  <text x="108" y="219" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">Headphones (Jack)</text>
+  <rect x="318" y="204" width="48" height="22" rx="6" fill="#232838" />
+  <text x="342" y="219" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Mute</text>
+
+  <!-- Sliders -->
+  <text x="58" y="250" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Volume</text>
+  <rect x="112" y="244" width="180" height="4" rx="2" fill="#2B3142" />
+  <rect x="112" y="244" width="54" height="4" rx="2" fill="#7C98FF" />
+  <circle cx="166" cy="246" r="6" fill="#7C98FF" />
+  <text x="352" y="250" text-anchor="end" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11">30%</text>
+
+  <text x="58" y="282" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Sync</text>
+  <rect x="112" y="276" width="130" height="4" rx="2" fill="#2B3142" />
+  <rect x="112" y="276" width="46" height="4" rx="2" fill="#7C98FF" />
+  <circle cx="158" cy="278" r="6" fill="#7C98FF" />
+  <text x="290" y="282" text-anchor="end" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11">140 ms</text>
+  <rect x="300" y="266" width="68" height="22" rx="6" fill="#232838" />
+  <text x="334" y="281" text-anchor="middle" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Sync helper</text>
+
+  <!-- Pinned Footer CTA -->
+  <rect x="44" y="320" width="336" height="38" rx="8" fill="#7C98FF" />
+  <text x="212" y="344" text-anchor="middle" fill="#0F1117" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Stop sharing (Pinned Footer)</text>
+
+  <!-- Card 2: Web Listener -->
+  <rect x="424" y="24" width="224" height="352" rx="18" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="444" y="54" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Web Listener</text>
+  <text x="444" y="74" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Zero-install phone browser</text>
+
+  <rect x="444" y="96" width="184" height="36" rx="8" fill="#0F1117" stroke="#2B3142" stroke-width="1" />
+  <text x="456" y="118" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Rahul's phone</text>
+
+  <rect x="444" y="148" width="184" height="44" rx="10" fill="#7C98FF" />
+  <text x="536" y="175" text-anchor="middle" fill="#0F1117" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">&#9654; Listen</text>
+
+  <text x="444" y="220" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Volume</text>
+  <rect x="494" y="214" width="96" height="4" rx="2" fill="#2B3142" />
+  <rect x="494" y="214" width="29" height="4" rx="2" fill="#7C98FF" />
+  <circle cx="523" cy="216" r="6" fill="#7C98FF" />
+  <text x="628" y="220" text-anchor="end" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11">30%</text>
+
+  <rect x="444" y="242" width="184" height="42" rx="8" fill="#0F1117" stroke="#2B3142" stroke-width="1" />
+  <circle cx="460" cy="263" r="4" fill="#3DD68C" />
+  <text x="472" y="267" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Connection: Good</text>
+
+  <text x="444" y="310" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Tip: wired earphones give</text>
+  <text x="444" y="325" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">the least delay on Wi-Fi.</text>
+  <text x="444" y="346" fill="#38BDF8" font-family="Segoe UI, system-ui, sans-serif" font-size="10">No internet · Token-gated</text>
+
+  <!-- Card 3: Android Companion -->
+  <rect x="672" y="24" width="224" height="352" rx="18" fill="#1A1D27" stroke="#334155" stroke-width="1.5" />
+  <text x="692" y="54" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Android App</text>
+  <text x="692" y="74" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Kotlin + Jetpack Compose</text>
+
+  <!-- Capability cards -->
+  <rect x="692" y="92" width="184" height="58" rx="10" fill="#12151E" stroke="#2B3142" stroke-width="1" />
+  <text x="704" y="113" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Built-in LE Audio</text>
+  <text x="866" y="113" text-anchor="end" fill="#FF7A7A" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600">Not supported</text>
+  <text x="704" y="133" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Honest hardware check</text>
+
+  <rect x="692" y="160" width="184" height="58" rx="10" fill="#12151E" stroke="#2B3142" stroke-width="1" />
+  <text x="704" y="181" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Wired + Bluetooth</text>
+  <text x="866" y="181" text-anchor="end" fill="#FFC857" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600">Unknown</text>
+  <text x="704" y="201" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Playback capture test</text>
+
+  <rect x="692" y="228" width="184" height="66" rx="10" fill="#12151E" stroke="#3DD68C" stroke-width="1" />
+  <text x="704" y="249" fill="#F2F4F8" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Listen Along (Wi-Fi)</text>
+  <text x="866" y="249" text-anchor="end" fill="#3DD68C" font-family="Segoe UI, system-ui, sans-serif" font-size="10" font-weight="600">Works</text>
+  <text x="704" y="269" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="10">CameraX QR scan + PCM</text>
+
+  <!-- Bottom Nav mock -->
+  <rect x="692" y="316" width="184" height="42" rx="10" fill="#12151E" stroke="#2B3142" stroke-width="1" />
+  <text x="724" y="341" text-anchor="middle" fill="#7C98FF" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700">Check</text>
+  <text x="784" y="341" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Share</text>
+  <text x="844" y="341" text-anchor="middle" fill="#A7AEC1" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Join</text>
+</svg>
