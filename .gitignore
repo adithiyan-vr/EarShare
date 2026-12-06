@@ -25,3 +25,8 @@ android/local.properties
 .DS_Store
 Thumbs.db
 .idea/
+
+
+/Artifacts/
+/Designs/
+RELEASE_NOTES.md
