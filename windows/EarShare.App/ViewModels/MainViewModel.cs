@@ -347,7 +347,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public RelayCommand RefreshDevicesCommand { get; }
     public RelayCommand NudgeOutputDelayCommand { get; }
 
-    public string AppVersion => "v0.7.0";
+    public string AppVersion => "v0.2.0";
     public string WindowTitle => $"EarShare {AppVersion}";
     public string AnchorName => _anchorDevice?.FriendlyName ?? "No default output found";
     public string AnchorBadge => _anchorDevice?.TypeBadge ?? "Audio";

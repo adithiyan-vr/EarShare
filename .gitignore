@@ -1,5 +1,6 @@
 # Exported release binaries (distribute via GitHub Releases)
 dist/
+releases/
 *.exe
 *.apk
 *.aab
